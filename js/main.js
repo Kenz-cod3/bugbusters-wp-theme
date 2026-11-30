@@ -585,6 +585,67 @@
         renderTrigger();
     })();
 
+    /* ---------- Hero stats: count up when visible ---------- */
+    (function initStats() {
+        var stats = document.querySelector('.hero-stats');
+        var nums = document.querySelectorAll('.stat-num[data-count]');
+        if (!stats || !nums.length) return;
+
+        // Reduced motion / no observer: keep the final numbers already in the HTML
+        if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+        var DURATION = 1400; // ms per number
+        var STAGGER = 150;   // ms between each number
+        var started = false;
+        var inView = false;
+
+        function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+        function run(el, delay) {
+            var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+
+            setTimeout(function () {
+                var start = null;
+
+                function tick(now) {
+                    if (start === null) start = now;
+                    var p = Math.min((now - start) / DURATION, 1);
+                    el.textContent = Math.round(target * easeOut(p));
+                    if (p < 1) {
+                        window.requestAnimationFrame(tick);
+                    } else {
+                        el.classList.add('is-done');
+                    }
+                }
+
+                window.requestAnimationFrame(tick);
+            }, delay);
+        }
+
+        // Hidden + zero until it is time to play
+        stats.classList.add('is-anim');
+        nums.forEach(function (el) { el.textContent = '0'; });
+
+        // Play once: the row is on screen AND the loading screen is gone
+        function maybeStart() {
+            if (started || !inView || !document.body.classList.contains('is-loaded')) return;
+            started = true;
+            stats.classList.add('is-in');
+            nums.forEach(function (el, i) { run(el, 250 + i * STAGGER); });
+        }
+
+        new IntersectionObserver(function (entries) {
+            inView = entries[0].isIntersecting;
+            maybeStart();
+        }, { threshold: 0.6 }).observe(stats);
+
+        // Wait for the preloader (body gets .is-loaded when it finishes)
+        new MutationObserver(maybeStart).observe(document.body, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    })();
+
     /* ---------- Navigation ---------- */
     var header = document.getElementById('site-header');
     var toggle = document.querySelector('.nav-toggle');

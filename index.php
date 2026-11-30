@@ -252,6 +252,24 @@
                         <p class="avatar-text"><strong>Meet the builders</strong><br>Individual strengths. Collective progress</p>
                     </div>
 
+                    <!-- STATS ROW -->
+                    <?php
+                    // Update manually when projects / tech / skills change
+                    $bb_stats = array(
+                        array('num' => 4,  'label' => 'Featured projects'),
+                        array('num' => 19, 'label' => 'Technologies'),
+                        array('num' => 8,  'label' => 'Skill areas'),
+                    );
+                    ?>
+                    <ul class="hero-stats" aria-label="BugBusters at a glance">
+                        <?php foreach ($bb_stats as $stat) : ?>
+                            <li class="hero-stat">
+                                <strong class="stat-num" data-count="<?php echo esc_attr($stat['num']); ?>"><?php echo esc_html($stat['num']); ?></strong>
+                                <span class="stat-label"><?php echo esc_html($stat['label']); ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+
                 </div>
 
                 <div class="hero-visual">
