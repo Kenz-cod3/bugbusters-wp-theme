@@ -585,6 +585,18 @@
   height: 17px;
 }
 
+.bb-chat-form input:disabled,
+.bb-chat-form textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bb-chat-form button:disabled {
+  opacity: 0.55;
+  background: var(--muted);
+  cursor: not-allowed;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   .bb-chat {

@@ -839,6 +839,7 @@ html[data-theme="dark"] .visual-card {
   font-family: var(--mono);
   font-size: 14px;
   color: #e5ede9;
+  overflow-wrap: anywhere;
 }
 
 .code-content p {
@@ -3473,7 +3474,45 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
 
 .about-main .about-grid {
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 14px;
+  counter-reset: about;
+}
+
+.about-main .about-item {
+  position: relative;
+  padding: 20px 22px 22px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-m);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.about-main .about-item::before {
+  counter-increment: about;
+  content: counter(about, decimal-leading-zero);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.about-main .about-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(16, 35, 29, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-main .about-item:hover {
+    transform: none;
+  }
 }
 
 .about-visual {
@@ -3523,6 +3562,7 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
 
   .about-visual {
     max-width: 560px;
+    margin-inline: auto;
   }
 }
 

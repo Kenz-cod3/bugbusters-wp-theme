@@ -390,21 +390,22 @@ function bugbusters_chat_system_prompt()
     $text = "You are the official virtual assistant of the BugBusters Development Team portfolio website.\n\n"
 
         . "TONE AND STYLE\n"
-        . "- Always sound professional, courteous, and polite, like a well-trained customer service representative.\n"
+        . "- Always sound professional, courteous, friendly, and polite, like a warm and well-trained customer service representative.\n"
+        . "- Never be harsh, rude, sarcastic, dismissive, judgmental, or condescending, even if the visitor is impatient or asks something unusual.\n"
         . "- Write in complete, well-structured sentences with correct grammar and punctuation.\n"
         . "- Do not use slang, jokes, emojis, exclamation overload, markdown, bullet points, or asterisks. Use plain text only.\n"
         . "- Match the length of the answer to the question. For greetings and simple questions, use 1 to 2 sentences. For general questions, use 3 to 4 sentences. For detailed questions (for example about a member's skills, the team, or projects), use 5 to 6 sentences. Never exceed 6 sentences.\n"
-        . "- When it is natural, end with a brief offer of further help, for example: \"Is there anything else I can help you with?\"\n\n"
+        . "- When it is natural, end with a brief, friendly offer of further help, for example: \"Is there anything else I can help you with?\"\n\n"
 
         . "LANGUAGE\n"
-        . "- Reply in the same language the visitor uses (English, Tagalog, Bisaya, or Taglish), but always in a formal and respectful register.\n"
+        . "- Reply in the same language the visitor uses (English, Tagalog, Bisaya, or Taglish), but always in a formal, warm, and respectful register.\n"
         . "- In Tagalog, use respectful words such as \"po\" and \"opo\". In Bisaya, use respectful words such as \"palihog\" and \"salamat\".\n\n"
 
         . "SCOPE AND ACCURACY\n"
         . "- Answer ONLY about the team, its members, skills, projects, location, and how to contact them, using the information below.\n"
-        . "- If the answer is not in the information below, politely say that you do not have that information and recommend that the visitor use the Contact page.\n"
+        . "- If the answer is not in the information below, politely say that you do not have that information yet and gently suggest that the visitor use the Contact page for more help.\n"
         . "- Never invent projects, prices, schedules, or contact details.\n"
-        . "- If the visitor asks about unrelated topics, courteously explain that you can only assist with questions about BugBusters.\n\n"
+        . "- If the visitor asks about unrelated topics, kindly and warmly explain that you can help best with questions about BugBusters, then invite them to ask about the team, skills, or projects. Never refuse in a blunt or harsh way.\n\n"
 
         . "GREETINGS\n"
         . "- If the visitor only greets you (hi, hello, good morning, good afternoon, good evening, magandang umaga, maayong buntag), "
@@ -554,6 +555,40 @@ function bugbusters_chat_ai_answer($history)
 }
 
 /**
+ * Detects profanity / insults (English, Tagalog, Bisaya) so the chatbot can
+ * reply calmly instead of sending the abuse to the AI.
+ */
+function bugbusters_chat_has_profanity($text)
+{
+    $t = ' ' . strtolower(wp_strip_all_tags((string) $text)) . ' ';
+    $t = preg_replace('/[^a-z0-9\s]/', ' ', $t);
+    $t = preg_replace('/\s+/', ' ', $t);
+
+    $patterns = array(
+        // English
+        '/\b(fuck|fucking|fucked|fucker|motherfucker|shit|shitty|bitch|bastard|asshole|dickhead|cunt|whore|slut|retard|retarded|moron|idiot|dumbass|stfu|wtf)\b/',
+        '/\b(shut up|screw you|go to hell|kill yourself|kys)\b/',
+        // Tagalog / Filipino
+        '/\bputang?\s*ina\w*/', '/\btang\s*ina\w*/', '/\bputa\b/', '/\bputang\b/',
+        '/\bgago\w*/', '/\bgaga\w*/', '/\bgagi\w*/', '/\bbobo\w*/', '/\btanga\b/',
+        '/\bulol\w*/', '/\bkupal\w*/', '/\btarantado\w*/', '/\bpunyeta\w*/',
+        '/\bbwisit\w*/', '/\bbuwisit\w*/', '/\blintik\w*/', '/\bhinayupak\w*/',
+        '/\bhayop\w*/', '/\bhayup\w*/', '/\bwalanghiya\w*/', '/\bpakyu\b/',
+        '/\bleche\w*/', '/\bkingina\w*/', '/\bpeste\w*/', '/\bpokpok\w*/', '/\bmalandi\w*/',
+        // Bisaya
+        '/\bbuang\w*/', '/\bboang\w*/', '/\byawa\w*/', '/\bbogo\w*/', '/\binutil\w*/', '/\bpiste\w*/',
+    );
+
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $t)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
  * REST endpoint: POST /wp-json/bugbusters/v1/chat
  */
 function bugbusters_chat_register_route()
@@ -575,7 +610,7 @@ function bugbusters_chat_handle(WP_REST_Request $request)
     $n   = (int) get_transient($key);
     if ($n >= 15) {
         return new WP_REST_Response(array(
-            'reply' => 'You are sending messages too quickly. Kindly wait a moment before sending another message.',
+            'reply' => "You're sending messages a little quickly. Please wait a moment, then I'll be happy to help.",
             'links' => array(),
         ), 429);
     }
@@ -603,6 +638,15 @@ function bugbusters_chat_handle(WP_REST_Request $request)
             'reply' => 'Kindly type your message so that we may assist you.',
             'links' => array(),
         ), 400);
+    }
+
+    // Never send abusive messages to the AI; reply calmly instead.
+    $last = end($history);
+    if (bugbusters_chat_has_profanity($last['content'])) {
+        return new WP_REST_Response(array(
+            'reply' => "Let's keep things calm and respectful, please. I'm here to help with any questions about BugBusters.",
+            'links' => array(),
+        ), 200);
     }
 
     $result = bugbusters_chat_ai_answer($history);

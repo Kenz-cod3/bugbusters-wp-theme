@@ -18,6 +18,51 @@
     var busy = false;
     var started = false;
 
+    // Profanity escalation: 3 offenses within 10 minutes -> 3-minute pause.
+    var OFFENSE_KEY = 'bb-chat-offense';
+    var OFFENSE_WINDOW = 10 * 60 * 1000;
+    var MUTE_MS = 3 * 60 * 1000;
+    var muteTimer = null;
+
+    function getOffense() {
+        try { return JSON.parse(localStorage.getItem(OFFENSE_KEY)) || {}; }
+        catch (e) { return {}; }
+    }
+
+    function saveOffense(o) {
+        try { localStorage.setItem(OFFENSE_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+    }
+
+    function setMuted(until) {
+        var remaining = until - Date.now();
+        var sendBtn = form.querySelector('button[type="submit"]');
+
+        if (remaining <= 0) {
+            input.disabled = false;
+            if (sendBtn) sendBtn.disabled = false;
+            input.placeholder = 'Type your message…';
+            return;
+        }
+
+        input.disabled = true;
+        if (sendBtn) sendBtn.disabled = true;
+        input.placeholder = 'Chat paused for a few minutes…';
+
+        if (muteTimer) clearTimeout(muteTimer);
+        muteTimer = setTimeout(function () {
+            input.disabled = false;
+            if (sendBtn) sendBtn.disabled = false;
+            input.placeholder = 'Type your message…';
+
+            var o = getOffense();
+            o.until = 0;
+            o.count = 0;
+            saveOffense(o);
+
+            if (!panel.hidden) input.focus();
+        }, remaining);
+    }
+
     // Grow the textarea with its content, up to the CSS max-height.
     function autoGrow() {
         if (!input || input.tagName !== 'TEXTAREA') return;
@@ -211,26 +256,32 @@
         return row;
     }
 
-    // Detects "make it dark mode", "switch to light", "palitan mo ng dark", etc.
+    // Detects an explicit theme request, e.g. "make it dark mode",
+    // "switch to light", "palitan mo ng dark". Normal chat must NOT match.
     function detectThemeCommand(text) {
-        var t = ' ' + text.toLowerCase() + ' ';
+        var raw = text.toLowerCase().trim();
+        var compact = raw.replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
 
-        // Bare commands such as "dark", "light mode", "night", "ngitngit".
-        var compact = text.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+        // Only an exact bare command such as "dark", "light mode", "ngitngit".
         if (/^(dark|light|night|day|ngitngit|hayag|itom|puti|adlaw|gabii)( mode)?$/.test(compact)) {
             return /^(light|day|hayag|puti|adlaw)/.test(compact) ? 'light' : 'dark';
         }
 
-        var dark = /\b(dark|darkmode|night|black|madilim|dilim|dulom|madulom|gabi|gabii|ngitngit|itom)\b/.test(t);
-        var light = /\b(light|lightmode|day|bright|white|liwanag|araw|hayag|mahayag|puti|adlaw)\b/.test(t);
-        var topic = /\b(mode|theme|tema|itsura|display|appearance|background|bg|kulay|color|colour|website|site|page|pahina|panid)\b/.test(t);
-        var verb = /\b(make|switch|change|set|turn|go|use|toggle|gawin|palitan|ilagay|gusto|want|ayusin|palihog|pwede|buhaton|usba|ilisan)\b/.test(t);
-        var short = t.trim().split(/\s+/).length <= 3;
+        var t = ' ' + raw + ' ';
+        var dark = /\b(dark|night|black|madilim|dilim|dulom|madulom|ngitngit|itom)\b/.test(t);
+        var light = /\b(light|day|bright|white|liwanag|araw|hayag|mahayag|puti|adlaw)\b/.test(t);
 
-        if (!topic && !verb && !short) return null;
+        // A real command needs a theme word (mode/theme/...) or an action verb.
+        var topic = /\b(mode|theme|tema|itsura|display|appearance|background|bg|kulay|color|colour)\b/.test(t);
+        var verb = /\b(make|switch|change|set|turn|use|toggle|gawin|palitan|ilagay|ayusin|gusto|want|pwede|palihog|usba|ilisan)\b/.test(t);
+        if (!topic && !verb) return null;
+
         if (dark && !light) return 'dark';
         if (light && !dark) return 'light';
-        if (!dark && !light && verb) return 'toggle';
+
+        // "toggle / switch theme" with no explicit mode.
+        if (!dark && !light && /\b(toggle|switch|change|palitan|ilisan|usba)\b/.test(t)) return 'toggle';
+
         return null;
     }
 
@@ -260,6 +311,79 @@
         history.push({ role: 'user', content: text });
         addMessage(reply, 'bot', null, true);
         history.push({ role: 'assistant', content: reply });
+        return true;
+    }
+
+    // Simple profanity / insult filter (English, Tagalog, Bisaya).
+    function hasProfanity(text) {
+        var t = ' ' + text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ') + ' ';
+        var patterns = [
+            /\b(fuck|fucking|fucked|fucker|motherfucker|shit|shitty|bitch|bastard|asshole|dickhead|cunt|whore|slut|retard|retarded|moron|idiot|dumbass|stfu|wtf)\b/,
+            /\b(shut up|screw you|go to hell|kill yourself|kys)\b/,
+            /\bputang?\s*ina\w*/, /\btang\s*ina\w*/, /\bputa\b/, /\bputang\b/,
+            /\bgago\w*/, /\bgaga\w*/, /\bgagi\w*/, /\bbobo\w*/, /\btanga\b/,
+            /\bulol\w*/, /\bkupal\w*/, /\btarantado\w*/, /\bpunyeta\w*/,
+            /\bbwisit\w*/, /\bbuwisit\w*/, /\blintik\w*/, /\bhinayupak\w*/,
+            /\bhayop\w*/, /\bhayup\w*/, /\bwalanghiya\w*/, /\bpakyu\b/,
+            /\bleche\w*/, /\bkingina\w*/, /\bpeste\w*/, /\bpokpok\w*/, /\bmalandi\w*/,
+            /\bbuang\w*/, /\bboang\w*/, /\byawa\w*/, /\bbogo\w*/, /\binutil\w*/, /\bpiste\w*/
+        ];
+        for (var i = 0; i < patterns.length; i++) {
+            if (patterns[i].test(t)) return true;
+        }
+        return false;
+    }
+
+    // Replies calmly to abusive messages without calling the AI.
+    // Escalates: 3 offenses within 10 minutes pauses the chat for 3 minutes.
+    function handleProfanity(text) {
+        if (!hasProfanity(text)) return false;
+
+        var now = Date.now();
+        var o = getOffense();
+
+        // Already paused: remind them and keep the input disabled.
+        if (o.until && now < o.until) {
+            input.value = '';
+            autoGrow();
+            addMessage(text, 'user');
+            addMessage('The chat is paused for a moment due to repeated disrespectful messages. Please try again shortly.', 'bot', null, true);
+            setMuted(o.until);
+            return true;
+        }
+
+        // Reset the counter if the last offense was long ago.
+        if (!o.last || now - o.last > OFFENSE_WINDOW) {
+            o.count = 0;
+        }
+        o.count = (o.count || 0) + 1;
+        o.last = now;
+
+        input.value = '';
+        autoGrow();
+        quick.hidden = true;
+        addMessage(text, 'user');
+
+        if (o.count >= 3) {
+            o.until = now + MUTE_MS;
+            saveOffense(o);
+            setMuted(o.until);
+            addMessage(
+                "I've paused the chat for a few minutes because of repeated disrespectful messages. Please come back with a respectful question and I'll be glad to help.",
+                'bot',
+                null,
+                true
+            );
+        } else {
+            saveOffense(o);
+            addMessage(
+                "Let's keep things calm and respectful, please. I'm here to help with any questions about BugBusters.",
+                'bot',
+                null,
+                true
+            );
+        }
+
         return true;
     }
 
@@ -314,6 +438,7 @@
         text = (text || '').trim();
         if (!text) return;
 
+        if (handleProfanity(text)) return;
         if (handleThemeCommand(text)) return;
         if (busy) return;
 
@@ -334,13 +459,13 @@
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 typing.remove();
-                var reply = (data && data.reply) ? data.reply : 'Sorry, something went wrong.';
+                var reply = (data && data.reply) ? data.reply : "I'm sorry, something went wrong on my side. Please try again in a moment.";
                 addMessage(reply, 'bot', data && data.links, true);
                 history.push({ role: 'assistant', content: reply });
             })
             .catch(function () {
                 typing.remove();
-                addMessage('Sorry, I cannot connect right now. Please try again later.', 'bot', null, true);
+                addMessage("I'm having a little trouble connecting right now. Please try again in a moment, and I'll be glad to help.", 'bot', null, true);
                 history.pop(); // drop the failed question so the history stays valid
             })
             .then(function () {
@@ -390,4 +515,12 @@
             toggle.focus();
         }
     });
+
+    // Keep the chat paused across reloads until the mute expires.
+    (function restoreMute() {
+        var o = getOffense();
+        if (o.until && o.until > Date.now()) {
+            setMuted(o.until);
+        }
+    })();
 })();
