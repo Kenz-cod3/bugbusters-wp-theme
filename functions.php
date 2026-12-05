@@ -39,6 +39,55 @@ function bugbusters_favicon_tags()
 add_action('wp_head', 'bugbusters_favicon_tags', 2);
 
 /**
+ * Open Graph / Twitter card tags so links shared on Messenger, Facebook,
+ * X, etc. show the BugBusters logo (the logoD version, light-on-dark)
+ * instead of a random image picked from the page.
+ */
+function bugbusters_social_meta_tags()
+{
+    $image_file = get_theme_file_path('/images/og-image.png');
+    $image      = get_theme_file_uri('/images/og-image.png');
+
+    if (file_exists($image_file)) {
+        $image = add_query_arg('ver', filemtime($image_file), $image);
+    }
+
+    $title       = 'BugBusters Portfolio';
+    $description = 'A team of IT students turning ideas into reality through creativity, collaboration, and code. Explore our projects, skills, and team.';
+    $url         = home_url('/');
+
+    if (is_singular()) {
+        $title = get_the_title() . ' | BugBusters';
+        $url   = get_permalink();
+
+        $excerpt = get_the_excerpt();
+        if ($excerpt) {
+            $description = wp_strip_all_tags($excerpt);
+        }
+    }
+
+    $site_name = 'BugBusters Development Team';
+    ?>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?php echo esc_attr($site_name); ?>">
+    <meta property="og:title" content="<?php echo esc_attr($title); ?>">
+    <meta property="og:description" content="<?php echo esc_attr($description); ?>">
+    <meta property="og:url" content="<?php echo esc_url($url); ?>">
+    <meta property="og:image" content="<?php echo esc_url($image); ?>">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="BugBusters Development Team logo">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo esc_attr($title); ?>">
+    <meta name="twitter:description" content="<?php echo esc_attr($description); ?>">
+    <meta name="twitter:image" content="<?php echo esc_url($image); ?>">
+    <?php
+}
+add_action('wp_head', 'bugbusters_social_meta_tags', 5);
+
+/**
  * Apply the saved (or system) color theme BEFORE the page paints,
  * so there is no white flash when dark mode is on.
  */
