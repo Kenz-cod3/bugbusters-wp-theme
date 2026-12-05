@@ -717,6 +717,303 @@
         });
     })();
 
+    /* ---------- Featured projects: cursor spark boxes ---------- */
+    (function initProjectSparks() {
+        var cards = document.querySelectorAll('.project-card');
+        if (!cards.length) return;
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !window.Element || !Element.prototype.animate) return;
+
+        var colors = ['#0b7a56', '#34d399', '#22c55e', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6', '#eab308'];
+        var MAX = 14;
+        var active = 0;
+        var last = 0;
+        var previewTimer = null;
+
+        // Keep the effect inside the Featured Projects section, not the whole screen.
+        var section = cards[0].closest ? cards[0].closest('.projects') : null;
+        if (!section) return;
+
+        var layer = document.createElement('div');
+        layer.className = 'project-sparks';
+        layer.setAttribute('aria-hidden', 'true');
+        section.appendChild(layer);
+
+        function layerRect() {
+            return layer.getBoundingClientRect();
+        }
+
+        function pickColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function spawn(x, y) {
+            if (active >= MAX) return;
+
+            var size = 4 + Math.random() * 6;
+            var el = document.createElement('span');
+            el.className = 'project-spark';
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.background = pickColor();
+            layer.appendChild(el);
+            active++;
+
+            var dx = (Math.random() - 0.5) * 70;
+            var dy = (Math.random() - 0.5) * 70;
+            var rot = (Math.random() - 0.5) * 160;
+
+            var anim = el.animate(
+                [
+                    { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+                    { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(0.15) rotate(' + rot + 'deg)', opacity: 0 }
+                ],
+                { duration: 550 + Math.random() * 350, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+
+            anim.onfinish = anim.oncancel = function () {
+                if (el.parentNode) el.parentNode.removeChild(el);
+                active = Math.max(0, active - 1);
+            };
+        }
+
+        function burstOutside(card) {
+            var lr = layerRect();
+            var r = card.getBoundingClientRect();
+            var left = r.left - lr.left;
+            var top = r.top - lr.top;
+            var right = r.right - lr.left;
+            var bottom = r.bottom - lr.top;
+            var w = r.width;
+            var h = r.height;
+
+            for (var i = 0; i < 6; i++) {
+                var side = i % 4;
+                var px, py;
+                if (side === 0) {
+                    px = left + Math.random() * w;
+                    py = top - 6 - Math.random() * 14;
+                } else if (side === 1) {
+                    px = left + Math.random() * w;
+                    py = bottom + 6 + Math.random() * 14;
+                } else if (side === 2) {
+                    px = left - 6 - Math.random() * 14;
+                    py = top + Math.random() * h;
+                } else {
+                    px = right + 6 + Math.random() * 14;
+                    py = top + Math.random() * h;
+                }
+                spawn(px, py);
+            }
+        }
+
+        // Sparks over the project preview image (the "screen").
+        function spawnOnPreview(card, count) {
+            var preview = card.querySelector('.project-preview');
+            if (!preview) return;
+
+            var lr = layerRect();
+            var r = preview.getBoundingClientRect();
+            var left = r.left - lr.left;
+            var top = r.top - lr.top;
+
+            for (var i = 0; i < count; i++) {
+                spawn(left + Math.random() * r.width, top + Math.random() * r.height);
+            }
+        }
+
+        function startPreviewRain(card) {
+            stopPreviewRain();
+            previewTimer = setInterval(function () {
+                if (!document.body.contains(card)) {
+                    stopPreviewRain();
+                    return;
+                }
+                spawnOnPreview(card, 1);
+            }, 240);
+        }
+
+        function stopPreviewRain() {
+            if (previewTimer) {
+                clearInterval(previewTimer);
+                previewTimer = null;
+            }
+        }
+
+        cards.forEach(function (card) {
+            card.addEventListener('pointerenter', function (e) {
+                if (e.pointerType === 'touch') return;
+                burstOutside(card);
+                spawnOnPreview(card, 5);
+                startPreviewRain(card);
+            });
+
+            card.addEventListener('pointerleave', function () {
+                stopPreviewRain();
+            });
+
+            card.addEventListener('pointermove', function (e) {
+                if (e.pointerType === 'touch') return;
+                var now = (window.performance && performance.now) ? performance.now() : Date.now();
+                if (now - last < 70) return;
+                last = now;
+                var lr = layerRect();
+                spawn(e.clientX - lr.left, e.clientY - lr.top);
+            });
+        });
+    })();
+
+    /* ---------- Featured projects: grid cells light up with color near the cursor ---------- */
+    (function initProjectGridColor() {
+        var section = document.querySelector('.projects');
+        if (!section) return;
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+
+        var canvas = document.createElement('canvas');
+        if (!canvas.getContext) return;
+
+        canvas.className = 'projects-grid-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        section.insertBefore(canvas, section.firstChild);
+
+        var ctx = canvas.getContext('2d');
+        // GitHub contribution-graph greens (light and dark themes).
+        var LIGHT_COLORS = ['#9be9a8', '#40c463', '#30a14e', '#216e39'];
+        var DARK_COLORS = ['#2ea043', '#3fb950', '#56d364', '#7ee787'];
+        var colors = LIGHT_COLORS;
+        var CELL = 10;      // matches the background grid size
+        var LIFE = 1100;    // ms for a colored cell to fade out
+        var MAX_CELLS = 400;
+        var cells = [];
+        var rafId = null;
+        var width = 0;
+        var height = 0;
+        var lastCol = null;
+        var lastRow = null;
+
+        function syncPalette() {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            colors = dark ? DARK_COLORS : LIGHT_COLORS;
+        }
+
+        function pickColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        syncPalette();
+        if (window.MutationObserver) {
+            new MutationObserver(syncPalette).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+        }
+
+        function resize() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = section.clientWidth;
+            height = section.clientHeight;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function addCell(x, y) {
+            if (cells.length >= MAX_CELLS) cells.shift();
+            cells.push({ x: x, y: y, color: pickColor(), born: performance.now() });
+            if (!rafId) rafId = requestAnimationFrame(frame);
+        }
+
+        function frame(now) {
+            ctx.clearRect(0, 0, width, height);
+
+            var alive = [];
+            for (var i = 0; i < cells.length; i++) {
+                var cell = cells[i];
+                var age = now - cell.born;
+                if (age >= LIFE) continue;
+                alive.push(cell);
+
+                var alpha = Math.pow(1 - age / LIFE, 1.2) * 0.95;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = cell.color;
+
+                var size = CELL - 2;
+                var radius = 2;
+                ctx.beginPath();
+                if (typeof ctx.roundRect === 'function') {
+                    ctx.roundRect(cell.x + 1, cell.y + 1, size, size, radius);
+                } else {
+                    ctx.rect(cell.x + 1, cell.y + 1, size, size);
+                }
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            cells = alive;
+
+            rafId = cells.length ? requestAnimationFrame(frame) : null;
+        }
+
+        function paintPath(clientX, clientY) {
+            var rect = section.getBoundingClientRect();
+            var targetCol = Math.floor((clientX - rect.left) / CELL);
+            var targetRow = Math.floor((clientY - rect.top) / CELL);
+
+            if (lastCol === null) {
+                addCell(targetCol * CELL, targetRow * CELL);
+                lastCol = targetCol;
+                lastRow = targetRow;
+                return;
+            }
+
+            var dc = targetCol - lastCol;
+            var dr = targetRow - lastRow;
+            var steps = Math.max(Math.abs(dc), Math.abs(dr));
+            if (steps === 0) return;
+
+            // Interpolate between the previous and current pointer cell so fast
+            // movement leaves a continuous trail instead of gaps.
+            var maxSteps = 30;
+            var stride = Math.max(1, Math.ceil(steps / maxSteps));
+            for (var i = stride; i <= steps; i += stride) {
+                var c = lastCol + Math.round((dc * i) / steps);
+                var r = lastRow + Math.round((dr * i) / steps);
+                addCell(c * CELL, r * CELL);
+            }
+
+            lastCol = targetCol;
+            lastRow = targetRow;
+        }
+
+        section.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch') return;
+            if (e.target.closest && e.target.closest('.project-card')) {
+                lastCol = null;
+                lastRow = null;
+                return;
+            }
+            paintPath(e.clientX, e.clientY);
+        });
+
+        section.addEventListener('pointerleave', function () {
+            lastCol = null;
+            lastRow = null;
+        });
+
+        resize();
+        if (window.ResizeObserver) {
+            new ResizeObserver(resize).observe(section);
+        } else {
+            window.addEventListener('resize', resize);
+        }
+    })();
+
     /* ---------- Navigation ---------- */
     var header = document.getElementById('site-header');
     var toggle = document.querySelector('.nav-toggle');

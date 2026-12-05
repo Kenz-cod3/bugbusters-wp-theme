@@ -1708,8 +1708,20 @@ html[data-theme="dark"] .mp-tech li img {
 ======================================== */
 
 .projects {
-  background: var(--surface);
+  position: relative;
   border-top: 1px solid var(--line);
+  background-color: #eef1ef;
+  background-image:
+    linear-gradient(to right, rgba(16, 35, 29, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 35, 29, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+html[data-theme="dark"] .projects {
+  background-color: #0c1712;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
 }
 
 .project-grid {
@@ -1776,6 +1788,37 @@ html[data-theme="dark"] .mp-tech li img {
   .project-card:hover {
     transform: none;
   }
+}
+
+/* Cursor spark boxes around featured project cards */
+.project-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.project-spark {
+  position: absolute;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+}
+
+/* GitHub-style colored grid cells that light up near the cursor */
+.projects-grid-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.projects .container {
+  position: relative;
+  z-index: 1;
 }
 
 .project-preview {
@@ -3296,6 +3339,12 @@ html[data-theme="dark"] .cp-alert-error {
    404 PAGE
 ======================================== */
 
+/* 404 page: hide the floating pill navbar, chat bubble, and reclaim the space */
+.page-404 .site-header,
+.page-404 .bb-chat {
+  display: none;
+}
+
 .error-page {
   display: flex;
   align-items: center;
@@ -3305,6 +3354,10 @@ html[data-theme="dark"] .cp-alert-error {
   background:
     radial-gradient(ellipse at 50% 0%, var(--hero-glow), transparent 55%),
     var(--bg);
+}
+
+.page-404 .error-page {
+  padding-top: 90px;
 }
 
 .error-content {
