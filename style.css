@@ -3755,6 +3755,61 @@ html[data-theme="dark"] .pill-separator::after {
   color: var(--muted);
 }
 
+/* Clickable "Likes" stat */
+.hero-stat-like {
+  padding-right: 0;
+}
+
+.like-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.like-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.like-btn .stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.like-icon {
+  transition: transform 0.2s ease, fill 0.2s ease;
+}
+
+.like-btn:hover .like-icon {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.like-btn.is-liked .like-icon {
+  fill: currentColor;
+}
+
+.like-btn.is-liked .stat-label {
+  color: var(--accent);
+}
+
+.like-btn.is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 /* Entrance animation (the class is added by JS, so no-JS and
    reduced-motion visitors just see the final row) */
 .hero-stats.is-anim .hero-stat {

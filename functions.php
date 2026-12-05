@@ -75,6 +75,13 @@ function bugbusters_enqueue_assets()
         filemtime(get_theme_file_path('/js/main.js')),
         true
     );
+
+    // Data for the hero "Likes" button (homepage stats)
+    wp_localize_script('bugbusters-main', 'BBStats', array(
+        'likeUrl'  => esc_url_raw(rest_url('bugbusters/v1/like')),
+        'likesUrl' => esc_url_raw(rest_url('bugbusters/v1/likes')),
+        'nonce'    => wp_create_nonce('wp_rest'),
+    ));
 }
 add_action('wp_enqueue_scripts', 'bugbusters_enqueue_assets');
 
@@ -824,3 +831,4 @@ add_action('wp_mail_failed', 'bugbusters_mail_failed');
 require_once get_theme_file_path('/billing-guard.php');
 require_once get_theme_file_path('/device-block.php');
 require_once get_theme_file_path('/visitor-log.php');
+require_once get_theme_file_path('/likes.php');

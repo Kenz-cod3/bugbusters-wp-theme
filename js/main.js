@@ -610,7 +610,7 @@
                 function tick(now) {
                     if (start === null) start = now;
                     var p = Math.min((now - start) / DURATION, 1);
-                    el.textContent = Math.round(target * easeOut(p));
+                    el.textContent = Math.round(target * easeOut(p)).toLocaleString();
                     if (p < 1) {
                         window.requestAnimationFrame(tick);
                     } else {
@@ -643,6 +643,54 @@
         new MutationObserver(maybeStart).observe(document.body, {
             attributes: true,
             attributeFilter: ['class']
+        });
+    })();
+
+    /* ---------- Homepage "Likes" button ---------- */
+    (function initLikes() {
+        var btn = document.getElementById('bb-like');
+        var countEl = document.getElementById('bb-like-count');
+        if (!btn || !countEl || typeof BBStats === 'undefined' || !BBStats.likeUrl || !BBStats.nonce) return;
+
+        var busy = false;
+
+        function paint(liked, count) {
+            btn.classList.toggle('is-liked', !!liked);
+            btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+            btn.setAttribute('data-liked', liked ? '1' : '0');
+
+            if (typeof count === 'number') {
+                countEl.textContent = count.toLocaleString();
+                countEl.classList.remove('is-done');
+                void countEl.offsetWidth; // restart the pop animation
+                countEl.classList.add('is-done');
+            }
+        }
+
+        btn.addEventListener('click', function () {
+            if (busy) return;
+            busy = true;
+            btn.classList.add('is-loading');
+
+            fetch(BBStats.likeUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-WP-Nonce': BBStats.nonce
+                },
+                body: '{}'
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && typeof data.liked !== 'undefined') {
+                        paint(data.liked, data.count);
+                    }
+                })
+                .catch(function () { /* keep the current state */ })
+                .then(function () {
+                    busy = false;
+                    btn.classList.remove('is-loading');
+                });
         });
     })();
 

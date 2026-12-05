@@ -254,19 +254,43 @@
 
                     <!-- STATS ROW -->
                     <?php
-                    // Update manually when projects / tech / skills change
+                    // Visits come from the visitor log; likes from the bb_likes table.
+                    $bb_total_visits = function_exists('bugbusters_visits_total') ? bugbusters_visits_total() : 0;
+                    $bb_total_likes  = function_exists('bugbusters_likes_count') ? bugbusters_likes_count() : 0;
+                    $bb_liked        = function_exists('bugbusters_likes_has') ? bugbusters_likes_has(bugbusters_likes_visitor_hash()) : false;
+
                     $bb_stats = array(
-                        array('num' => 4,  'label' => 'Featured projects'),
-                        array('num' => 19, 'label' => 'Technologies'),
-                        array('num' => 8,  'label' => 'Skill areas'),
+                        array('num' => 4, 'label' => 'Featured projects'),
+                        array('num' => $bb_total_visits, 'label' => 'Total visits'),
+                        array('num' => $bb_total_likes, 'label' => 'Likes', 'like' => true),
                     );
                     ?>
                     <ul class="hero-stats" aria-label="BugBusters at a glance">
                         <?php foreach ($bb_stats as $stat) : ?>
-                            <li class="hero-stat">
-                                <strong class="stat-num" data-count="<?php echo esc_attr($stat['num']); ?>"><?php echo esc_html($stat['num']); ?></strong>
-                                <span class="stat-label"><?php echo esc_html($stat['label']); ?></span>
-                            </li>
+                            <?php if (!empty($stat['like'])) : ?>
+                                <li class="hero-stat hero-stat-like">
+                                    <button type="button"
+                                        class="like-btn<?php echo $bb_liked ? ' is-liked' : ''; ?>"
+                                        id="bb-like"
+                                        data-liked="<?php echo $bb_liked ? '1' : '0'; ?>"
+                                        aria-pressed="<?php echo $bb_liked ? 'true' : 'false'; ?>"
+                                        aria-label="Like this page">
+                                        <span class="stat-num like-num" id="bb-like-count"><?php echo esc_html(number_format_i18n($stat['num'])); ?></span>
+                                        <span class="stat-label">
+                                            <svg class="like-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 10v12" />
+                                                <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+                                            </svg>
+                                            <?php echo esc_html($stat['label']); ?>
+                                        </span>
+                                    </button>
+                                </li>
+                            <?php else : ?>
+                                <li class="hero-stat">
+                                    <strong class="stat-num" data-count="<?php echo esc_attr($stat['num']); ?>"><?php echo esc_html(number_format_i18n($stat['num'])); ?></strong>
+                                    <span class="stat-label"><?php echo esc_html($stat['label']); ?></span>
+                                </li>
+                            <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>
 

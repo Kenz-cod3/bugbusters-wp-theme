@@ -28,6 +28,28 @@ function bugbusters_visits_store_ip()
     return !defined('BB_VISITS_STORE_IP') || BB_VISITS_STORE_IP;
 }
 
+/**
+ * All-time number of recorded visits (used by the homepage stats).
+ * Cached for 5 minutes so the COUNT(*) does not run on every page load.
+ */
+function bugbusters_visits_total()
+{
+    global $wpdb;
+
+    $cache_key = 'bb_visits_total_count';
+    $cached    = get_transient($cache_key);
+    if ($cached !== false) {
+        return (int) $cached;
+    }
+
+    $table  = bugbusters_visits_table();
+    $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
+    $total  = $exists ? (int) $wpdb->get_var("SELECT COUNT(*) FROM $table") : 0;
+
+    set_transient($cache_key, $total, 5 * MINUTE_IN_SECONDS);
+    return $total;
+}
+
 /* ---------- 1. Create / upgrade the table ---------- */
 function bugbusters_visits_install()
 {
@@ -393,6 +415,7 @@ function bugbusters_visits_log()
 
     $row_id = (int) $wpdb->insert_id;
     set_transient($dedupe, $row_id > 0 ? $row_id : 1, 30 * MINUTE_IN_SECONDS);
+    delete_transient('bb_visits_total_count');
 
     if ($row_id > 0) {
         $GLOBALS['bb_visit'] = array('id' => $row_id, 'hash' => $ip_hash);
@@ -589,6 +612,8 @@ function bugbusters_visits_cleanup()
         "DELETE FROM $table WHERE visited_at < %s",
         gmdate('Y-m-d H:i:s', strtotime('-180 days', current_time('timestamp')))
     ));
+
+    delete_transient('bb_visits_total_count');
 }
 add_action('bb_visits_cleanup_event', 'bugbusters_visits_cleanup');
 
