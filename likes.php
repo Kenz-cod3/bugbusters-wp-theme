@@ -192,3 +192,94 @@ function bugbusters_likes_toggle()
         'liked' => !$liked,
     );
 }
+
+/* ---------- 3. Admin page: WP Admin > Likes ---------- */
+function bugbusters_likes_menu()
+{
+    add_menu_page(
+        'Likes',
+        'Likes',
+        'manage_options',
+        'bb-likes',
+        'bugbusters_likes_page',
+        'dashicons-thumbs-up',
+        31
+    );
+}
+add_action('admin_menu', 'bugbusters_likes_menu');
+
+function bugbusters_likes_page()
+{
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+
+    global $wpdb;
+    $table = bugbusters_likes_table();
+
+    $total = bugbusters_likes_count(true);
+
+    $today = (int) $wpdb->get_var($wpdb->prepare(
+        "SELECT COUNT(*) FROM $table WHERE created_at >= %s",
+        current_time('Y-m-d') . ' 00:00:00'
+    ));
+
+    $week_since = date('Y-m-d H:i:s', current_time('timestamp') - 7 * DAY_IN_SECONDS);
+    $week = (int) $wpdb->get_var($wpdb->prepare(
+        "SELECT COUNT(*) FROM $table WHERE created_at >= %s",
+        $week_since
+    ));
+
+    $recent = $wpdb->get_results("SELECT id, visitor_hash, created_at FROM $table ORDER BY id DESC LIMIT 50");
+?>
+    <div class="wrap">
+        <h1>Likes</h1>
+
+        <p>
+            <strong>Total likes:</strong> <?php echo esc_html($total); ?> &nbsp;|&nbsp;
+            <strong>Today:</strong> <?php echo esc_html($today); ?> &nbsp;|&nbsp;
+            <strong>Last 7 days:</strong> <?php echo esc_html($week); ?>
+        </p>
+
+        <p style="max-width:760px;">
+            This is the site-wide like count shown in the homepage hero.
+            Each visitor (browser) can like once. No personal data is stored —
+            only a salted hash of the IP address and browser.
+        </p>
+
+        <h2>Recent likes</h2>
+
+        <div style="overflow-x:auto;">
+            <table class="widefat striped">
+                <thead>
+                    <tr>
+                        <th style="width:70px;">#</th>
+                        <th style="width:220px;">Date &amp; time</th>
+                        <th>Visitor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($recent)) : ?>
+                        <tr>
+                            <td colspan="3">No likes yet. Open the homepage and click the “Like” button to test.</td>
+                        </tr>
+                        <?php else : foreach ($recent as $row) :
+                            $short = substr((string) $row->visitor_hash, 0, 12);
+                        ?>
+                            <tr>
+                                <td><?php echo esc_html($row->id); ?></td>
+                                <td><?php echo esc_html($row->created_at); ?></td>
+                                <td><code><?php echo esc_html($short !== '' ? $short . '…' : '(unknown)'); ?></code></td>
+                            </tr>
+                        <?php endforeach;
+                        endif; ?>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top:16px;">
+            <a href="<?php echo esc_url(admin_url('admin.php?page=bb-likes')); ?>" class="button">Refresh</a>
+        </p>
+    </div>
+<?php
+}

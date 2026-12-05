@@ -696,7 +696,8 @@ function bugbusters_visits_page()
         <p>
             <strong>Total visits:</strong> <?php echo esc_html($total); ?> &nbsp;|&nbsp;
             <strong>Unique visitors:</strong> <?php echo esc_html($unique); ?> &nbsp;|&nbsp;
-            <strong>Today:</strong> <?php echo esc_html($today); ?>
+            <strong>Today:</strong> <?php echo esc_html($today); ?> &nbsp;|&nbsp;
+            <strong>Total likes:</strong> <?php echo esc_html(function_exists('bugbusters_likes_count') ? bugbusters_likes_count() : 0); ?>
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:16px;margin:16px 0;">
