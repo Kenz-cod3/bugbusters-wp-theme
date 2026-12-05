@@ -25,6 +25,14 @@
         input.style.height = Math.min(input.scrollHeight + 2, 120) + 'px';
     }
 
+    // On phones/tablets the Enter key should insert a new line (the on-screen
+    // keyboard has no reliable Shift+Enter), so sending is done with the button.
+    function isMobileInput() {
+        if (!window.matchMedia) return false;
+        return window.matchMedia('(pointer: coarse)').matches
+            || window.matchMedia('(max-width: 600px)').matches;
+    }
+
     // Greeting based on the visitor's own clock
     function getGreeting() {
         var h = new Date().getHours();
@@ -361,10 +369,11 @@
         send(input.value);
     });
 
-    // Enter sends the message; Shift + Enter inserts a new line.
+    // Desktop: Enter sends, Shift + Enter adds a new line.
+    // Mobile: Enter always adds a new line; use the send button to send.
     input.addEventListener('input', autoGrow);
     input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter' && !e.shiftKey && !isMobileInput()) {
             e.preventDefault();
             send(input.value);
         }

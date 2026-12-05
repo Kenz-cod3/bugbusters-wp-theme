@@ -716,7 +716,7 @@ function bugbusters_chat_markup()
 
             <form class="bb-chat-form" id="bb-chat-form" autocomplete="off">
                 <label class="screen-reader-text" for="bb-chat-input">Your message</label>
-                <textarea id="bb-chat-input" rows="1" maxlength="300" placeholder="Type your message…" required></textarea>
+                <textarea id="bb-chat-input" rows="1" maxlength="300" placeholder="Type your message…" enterkeyhint="enter" required></textarea>
                 <button type="submit" aria-label="Send">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m22 2-7 20-4-9-9-4zM22 2 11 13" />
