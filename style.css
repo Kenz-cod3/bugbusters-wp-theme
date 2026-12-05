@@ -984,10 +984,10 @@ html[data-theme="dark"] .visual-card {
 
 .team-card {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border: 0;
-  border-radius: var(--radius-m);
+  border-radius: 0;
   background: var(--accent-soft);
   outline: none;
   cursor: pointer;
@@ -1084,20 +1084,22 @@ html[data-theme="dark"] .member-image.has-dark .member-img-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 16px;
+  gap: 4px;
+  padding: 5px 11px;
   border: 0;
   font-family: inherit;
   cursor: pointer;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: #fff;
   transition: background 0.2s ease;
 }
 
 .member-link svg {
+  width: 11px;
+  height: 11px;
   transition: transform 0.2s ease;
 }
 
