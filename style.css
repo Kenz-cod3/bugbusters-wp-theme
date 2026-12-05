@@ -1759,11 +1759,22 @@ html[data-theme="dark"] .mp-tech li img {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card:hover {
   border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(16, 35, 29, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover {
+    transform: none;
+  }
 }
 
 .project-preview {
@@ -1824,11 +1835,6 @@ html[data-theme="dark"] .preview-three {
   height: 100%;
   object-fit: cover;
   object-position: top center; /* keeps the header and headline visible */
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.project-card:hover .project-preview.has-image img {
-  transform: scale(1.04);
 }
 
 .project-info {

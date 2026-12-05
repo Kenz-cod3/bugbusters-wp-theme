@@ -108,6 +108,29 @@
         });
     }
 
+    // Public API so the chatbot can switch the theme when the visitor asks,
+    // for example "make it dark mode".
+    window.BBTheme = {
+        get: function () {
+            return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        },
+        set: function (theme) {
+            theme = theme === 'dark' ? 'dark' : 'light';
+            if (this.get() === theme) return theme;
+
+            var rect = themeBtn ? themeBtn.getBoundingClientRect() : null;
+            var x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
+            var y = rect ? rect.top + rect.height / 2 : 60;
+
+            switchTheme(theme, x, y);
+            save(theme);
+            return theme;
+        },
+        toggle: function () {
+            return this.set(this.get() === 'dark' ? 'light' : 'dark');
+        }
+    };
+
     // Follow the system setting until the visitor picks one manually
     if (window.matchMedia) {
         var mq = window.matchMedia('(prefers-color-scheme: dark)');

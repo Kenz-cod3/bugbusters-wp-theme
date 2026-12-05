@@ -9,12 +9,34 @@ function bugbusters_theme_setup()
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
     add_theme_support('html5', array('style', 'script', 'search-form', 'gallery', 'caption'));
+    add_theme_support('site-icon'); // lets an admin replace the browser-tab logo
 
     register_nav_menus(array(
         'primary' => 'Primary Menu',
     ));
 }
 add_action('after_setup_theme', 'bugbusters_theme_setup');
+
+/**
+ * Default browser-tab logo (favicon) + Apple touch icon, built from the
+ * BugBusters "B" mark. Skipped automatically if a custom Site Icon is set
+ * in the WordPress Customizer.
+ */
+function bugbusters_favicon_tags()
+{
+    if (function_exists('has_site_icon') && has_site_icon()) {
+        return;
+    }
+
+    $dir = get_theme_file_uri('/images');
+    ?>
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url($dir . '/favicon-32.png'); ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url($dir . '/favicon-192.png'); ?>">
+    <link rel="icon" type="image/png" sizes="512x512" href="<?php echo esc_url($dir . '/favicon-512.png'); ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url($dir . '/apple-touch-icon.png'); ?>">
+    <?php
+}
+add_action('wp_head', 'bugbusters_favicon_tags', 2);
 
 /**
  * Apply the saved (or system) color theme BEFORE the page paints,
@@ -389,6 +411,12 @@ function bugbusters_chat_system_prompt()
         . "greet them back in one short, courteous sentence in the same language and ask how you may assist them. "
         . "Do not repeat a long welcome message.\n\n"
 
+        . "FUN AND PLAYFUL QUESTIONS (exceptions to the no-jokes rule)\n"
+        . "- These are lighthearted questions, so you may answer in a friendly, playful tone (still respectful and brief, 1 to 3 sentences).\n"
+        . "- If the visitor asks who is the most handsome, pogi, or gwapo among the team, answer: first is Kenneth Carl Milarpis, second is John Micheal Jaranilla, and third is Justin Harvey Jaraula.\n"
+        . "- If the visitor asks whether Angel Grace Salingay is beautiful or maganda, say yes, she is beautiful and also an excellent Project Manager.\n"
+        . "- If the visitor asks a joke question or teases you, respond playfully and good-naturedly without being rude, and gently steer back to how you can help with BugBusters.\n\n"
+
         . "INFORMATION ABOUT THE TEAM\n"
         . $k['team_desc'] . "\n"
         . 'The team is based in ' . $k['location'] . ".\n\n"
@@ -658,6 +686,8 @@ function bugbusters_chat_markup()
             </svg>
         </button>
 
+        <div class="bb-chat-backdrop" id="bb-chat-backdrop" aria-hidden="true"></div>
+
         <section class="bb-chat-panel" id="bb-chat-panel" role="dialog" aria-label="BugBusters chat" hidden>
             <header class="bb-chat-head">
                 <span class="bb-chat-dot" aria-hidden="true"></span>
@@ -665,6 +695,20 @@ function bugbusters_chat_markup()
                     <strong>BugBusters Assistant</strong>
                     <small>Ask about our team &amp; projects</small>
                 </div>
+                <button class="bb-chat-expand" id="bb-chat-expand" type="button" aria-expanded="false" aria-label="Expand chat" title="Expand">
+                    <svg class="bb-ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                        <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+                        <path d="M21 16v3a2 2 0 0 1-2 2h-3" />
+                        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                    </svg>
+                    <svg class="bb-ic-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+                        <path d="M16 3v3a2 2 0 0 0 2 2h3" />
+                        <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+                        <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+                    </svg>
+                </button>
             </header>
 
             <div class="bb-chat-log" id="bb-chat-log" aria-live="polite"></div>
@@ -672,7 +716,7 @@ function bugbusters_chat_markup()
 
             <form class="bb-chat-form" id="bb-chat-form" autocomplete="off">
                 <label class="screen-reader-text" for="bb-chat-input">Your message</label>
-                <input type="text" id="bb-chat-input" maxlength="300" placeholder="Type your message…" required>
+                <textarea id="bb-chat-input" rows="1" maxlength="300" placeholder="Type your message…" required></textarea>
                 <button type="submit" aria-label="Send">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m22 2-7 20-4-9-9-4zM22 2 11 13" />
