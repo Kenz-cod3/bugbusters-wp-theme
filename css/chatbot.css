@@ -606,6 +606,27 @@
     border-radius: 12px;
   }
 
+  /* Expanded chat goes full screen on phones */
+  .bb-chat.is-expanded .bb-chat-panel {
+    left: 0;
+    top: 0;
+    right: auto;
+    bottom: auto;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+
+    border: 0;
+    border-radius: 0;
+    transform: none;
+
+    animation: bb-pop .2s ease;
+  }
+
   .bb-chat-header,
   .bb-chat-panel > header {
     padding: 14px;
