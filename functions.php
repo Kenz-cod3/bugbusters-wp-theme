@@ -168,6 +168,10 @@ function bugbusters_required_pages()
         'john'    => array('John Micheal Jaranilla', 'teamprofile/page-john.php'),
         'kenneth' => array('Kenneth Carl Milarpis', 'teamprofile/page-kenneth.php'),
         'angel'   => array('Angel Grace Salingay', 'teamprofile/page-angel.php'),
+        'justin-cv'  => array('Justin Harvey Jaraula — CV', 'teamprofile/cv-justine.php'),
+        'john-cv'    => array('John Micheal Jaranilla — CV', 'teamprofile/cv-john.php'),
+        'kenneth-cv' => array('Kenneth Carl Milarpis — CV', 'teamprofile/cv-kenneth.php'),
+        'angel-cv'   => array('Angel Grace Salingay — CV', 'teamprofile/cv-angel.php'),
     );
 }
 

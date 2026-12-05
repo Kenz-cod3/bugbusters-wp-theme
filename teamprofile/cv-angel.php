@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * Template Name: CV - Angel
+ * Description: On-site CV of Angel Grace Salingay (styled like the printed CV).
+ *
+ * Edit the details below to update this CV. The page is created
+ * automatically with the slug "angel-cv".
+ */
+
+$bb_cv_member = array(
+    'name'      => 'Angel Grace J. Salingay',
+    'role'      => 'Project Manager',
+    'photo'     => 'member-02.png',
+    'portfolio' => 'angel',
+    'languages' => array('English', 'Filipino', 'Bisaya'),
+    'contact'   => array(
+        array('type' => 'phone', 'text' => '0935 118 0928', 'href' => 'tel:+639351180928'),
+        array('type' => 'email', 'text' => 'occ.salingay.angelgrace@gmail.com', 'href' => 'mailto:occ.salingay.angelgrace@gmail.com'),
+        array('type' => 'address', 'text' => 'Zone 3 Lanao, Alubijid, Misamis Oriental'),
+    ),
+    'skills'    => array(
+        'Basic Microsoft Office Applications',
+        'Basic Web Designing',
+        'Basic Graphic Design',
+        'Team Collaboration',
+        'Time Management',
+        'Adaptability',
+        'Willingness to Learn',
+    ),
+    'education' => array(
+        array(
+            'level'  => 'Elementary Education',
+            'period' => '2016 – 2017',
+            'school' => 'Lanao Elementary School',
+        ),
+        array(
+            'level'  => 'Secondary Education',
+            'period' => '2022 – 2023',
+            'school' => 'Alubijid National Comprehensive High School',
+            'note'   => 'Information, Communication and Technology',
+        ),
+        array(
+            'level'  => 'Tertiary Education',
+            'period' => 'Current',
+            'school' => 'Opol Community College',
+            'note'   => 'Bachelor of Science in Information Technology',
+        ),
+    ),
+    'projects'  => array(
+        'Web Portfolio',
+        'Web-Based Systems',
+        'Mobile Application',
+        'Filtration System (Arduino)',
+    ),
+);
+
+require get_theme_file_path('/teamprofile/cv-layout.php');

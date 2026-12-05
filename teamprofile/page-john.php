@@ -25,6 +25,7 @@ $bb_member = array(
     ),
     'profile'   => '#',                    // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                     // <- optional link to a full portfolio website
+    'cv_page'   => 'john-cv',              // on-site CV page (created automatically)
 );
 
 require get_theme_file_path('/teamprofile/portfolio-layout.php');

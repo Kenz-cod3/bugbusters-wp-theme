@@ -39,6 +39,7 @@ $bb_member = wp_parse_args($bb_member, array(
     'experience'     => array(),
     'projects'       => array(),
     'cv'             => '',
+    'cv_page'        => '',
     'github'         => '',
     'profile'        => '#',
     'portfolio'      => '',
@@ -107,6 +108,18 @@ if ($bb_cv !== '') {
 }
 $bb_cv_ext      = pathinfo((string) wp_parse_url($bb_cv_url, PHP_URL_PATH), PATHINFO_EXTENSION);
 $bb_cv_filename = sanitize_file_name($bb_member['name'] . ' CV') . '.' . ($bb_cv_ext !== '' ? $bb_cv_ext : 'pdf');
+
+/* On-site CV page (styled like the printed CV). When it exists it becomes
+   the main "View CV" target; the download button opens its print view. */
+$bb_cv_page_slug = trim((string) $bb_member['cv_page']);
+$bb_cv_page_url  = '';
+if ($bb_cv_page_slug !== '' && function_exists('bugbusters_member_url')) {
+    $bb_cv_page_url = bugbusters_member_url($bb_cv_page_slug);
+}
+
+$bb_cv_view_url     = $bb_cv_page_url !== '' ? $bb_cv_page_url : $bb_cv_url;
+$bb_cv_download_url = $bb_cv_page_url !== '' ? add_query_arg('print', '1', $bb_cv_page_url) : $bb_cv_url;
+$bb_cv_can_download = $bb_cv_page_url !== '' || $bb_cv_local;
 
 /* GitHub: a full link or just the username. */
 $bb_github = trim((string) $bb_member['github']);
@@ -330,32 +343,36 @@ $bb_socials = array(
 
                         <div class="mp-actions">
 
-                            <?php if ($bb_cv_url !== '') : ?>
-                                <a class="btn-primary mp-btn" href="<?php echo esc_url($bb_cv_url); ?>"
-                                    <?php echo $bb_cv_local ? 'download="' . esc_attr($bb_cv_filename) . '"' : 'target="_blank" rel="noopener noreferrer"'; ?>>
+                            <?php if ($bb_cv_view_url !== '') : ?>
+                                <a class="btn-primary mp-btn" href="<?php echo esc_url($bb_cv_view_url); ?>">
                                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                                        <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z" />
+                                        <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    Download CV
+                                    View CV
                                 </a>
-                                <a class="btn-secondary mp-btn" href="<?php echo esc_url($bb_cv_url); ?>" target="_blank" rel="noopener noreferrer">
-                                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
-                                    </svg>
-                                    Open CV
-                                </a>
+                                <?php if ($bb_cv_can_download) : ?>
+                                    <a class="btn-secondary mp-btn" href="<?php echo esc_url($bb_cv_download_url); ?>"
+                                        <?php echo ($bb_cv_page_url === '' && $bb_cv_local) ? 'download="' . esc_attr($bb_cv_filename) . '"' : 'target="_blank" rel="noopener noreferrer"'; ?>>
+                                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                                        </svg>
+                                        Download CV
+                                    </a>
+                                <?php endif; ?>
                             <?php elseif ($bb_show_empty_buttons) : ?>
                                 <span class="btn-primary mp-btn is-disabled" aria-disabled="true" title="CV not added yet">
                                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                                        <path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z" />
+                                        <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    Download CV
+                                    View CV
                                 </span>
                                 <span class="btn-secondary mp-btn is-disabled" aria-disabled="true" title="CV not added yet">
                                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" />
+                                        <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                                     </svg>
-                                    Open CV
+                                    Download CV
                                 </span>
                             <?php endif; ?>
 
