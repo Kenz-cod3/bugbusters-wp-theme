@@ -41,7 +41,7 @@ $GLOBALS['bb_guard'] = array(
     'watermark_text'     => 'PREVIEW - PAYMENT PENDING',
     'watermark_opacity'  => 0.30,   // 0.1 (faint) to 0.6 (very strong)
     'watermark_mode'     => 'on_capture', // 'on_capture' = shows only on screenshot triggers, 'always' = always visible
-    'mobile_always'      => true,   // true = on phones/tablets the watermark is ALWAYS visible
+    'mobile_always'      => false,   // true = on phones/tablets the watermark is ALWAYS visible
     'reveal_seconds'     => 5,      // how long the watermark stays after a trigger (on_capture mode)
     'blur_on_focus_loss' => true,   // blur when window loses focus / tab hidden / mouse leaves
     'block_right_click'  => true,   // disable right-click menu
@@ -224,14 +224,10 @@ add_action('wp_footer', function () {
         body {
             -webkit-user-select: none;
             user-select: none;
-            -webkit-touch-callout: none; /* iOS: block long-press menu / save image */
         }
 
         img {
             -webkit-user-drag: none;
-            -webkit-touch-callout: none;
-            -webkit-user-select: none;
-            user-select: none;
         }
 
         /* Block printing completely */
@@ -272,8 +268,6 @@ add_action('wp_footer', function () {
                 /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
             if (CFG.mobileAlways && isMobile) {
                 CFG.mode = 'always';
-                // A bit stronger on small screens so it survives a screenshot.
-                CFG.opacity = Math.min(0.55, CFG.opacity + 0.12);
             }
 
             var stamp = new Date().toLocaleString();
