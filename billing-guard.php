@@ -62,6 +62,12 @@ add_action('wp_footer', function () {
         return;
     }
 
+    // "Download CV" opens the CV print view with ?print=1. The guard blocks
+    // printing, so skip it there to allow the CV to be saved as a PDF.
+    if (isset($_GET['print'])) {
+        return;
+    }
+
     $g = $GLOBALS['bb_guard'];
 
     if (!$g['show_to_admin'] && current_user_can('manage_options')) {

@@ -47,10 +47,10 @@ $bb_cv_member = array(
         ),
     ),
     'projects'  => array(
-        'Web Portfolio',
-        'Web-Based Systems',
-        'Mobile Application',
-        'Filtration System (Arduino)',
+        'BugBusters Team Portfolio',
+        "Lyn Enia's Travelers Inn",
+        'Travelers Inn Mobile App',
+        'IoT Oil Filtration System',
     ),
 );
 

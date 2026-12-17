@@ -779,13 +779,17 @@
                     <article class="project-card">
                         <div class="project-preview preview-one has-image">
                             <img
-                                src="<?php echo esc_url(get_theme_file_uri('/images/project1.png')); ?>"
-                                alt="Travelers Inn website homepage"
+                                src="<?php echo esc_url(add_query_arg(
+                                            'ver',
+                                            filemtime(get_theme_file_path('/images/project1.png')),
+                                            get_theme_file_uri('/images/project1.png')
+                                        )); ?>"
+                                alt="Lyn Enia's Travelers Inn website homepage"
                                 loading="lazy">
                         </div>
                         <div class="project-info">
                             <span class="project-category">Web development</span>
-                            <h3>Lynn Ennia's Travelers Inn</h3>
+                            <h3>Lyn Enia's Travelers Inn</h3>
                             <p>A hotel booking system for managing rooms, reservations, guests, and staff, with a live website guests can use to book online.</p>
                             <ul class="project-stack" aria-label="Technologies used">
                                 <li>React</li>
@@ -814,8 +818,12 @@
                     <article class="project-card">
                         <div class="project-preview preview-two has-image">
                             <img
-                                src="<?php echo esc_url(get_theme_file_uri('/images/project2.png')); ?>"
-                                alt="Travelers Inn mobile app"
+                                src="<?php echo esc_url(add_query_arg(
+                                            'ver',
+                                            filemtime(get_theme_file_path('/images/project2.png')),
+                                            get_theme_file_uri('/images/project2.png')
+                                        )); ?>"
+                                alt="Travelers Inn mobile app home screen and sign-in screen"
                                 loading="lazy">
                         </div>
                         <div class="project-info">
@@ -843,8 +851,12 @@
                     <article class="project-card">
                         <div class="project-preview preview-three has-image">
                             <img
-                                src="<?php echo esc_url(get_theme_file_uri('/images/project3.png')); ?>"
-                                alt="IoT oil filtration system"
+                                src="<?php echo esc_url(add_query_arg(
+                                            'ver',
+                                            filemtime(get_theme_file_path('/images/project3.png')),
+                                            get_theme_file_uri('/images/project3.png')
+                                        )); ?>"
+                                alt="Smart Filtration Monitor dashboard for the IoT oil filtration system"
                                 loading="lazy">
                         </div>
                         <div class="project-info">
@@ -859,7 +871,7 @@
                             </ul>
                             <div class="project-actions">
                                 <a href="#contact" class="project-btn project-btn-primary">Details</a>
-                                <a href="<?php echo esc_url(home_url('/iot-oil-filtration/')); ?>" class="project-btn" target="_blank" rel="noopener noreferrer">
+                                <a href="<?php echo esc_url('https://marvelous-midnightblue-dotterel-58.hostingersite.com/ui/'); ?>" class="project-btn" target="_blank" rel="noopener noreferrer">
                                     View project
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M7 17L17 7M8 7h9v9" />
@@ -872,8 +884,12 @@
                     <article class="project-card">
                         <div class="project-preview preview-four has-image">
                             <img
-                                src="<?php echo esc_url(get_theme_file_uri('/images/project4.png')); ?>"
-                                alt="BugBusters portfolio website homepage"
+                                src="<?php echo esc_url(add_query_arg(
+                                            'ver',
+                                            filemtime(get_theme_file_path('/images/project4.png')),
+                                            get_theme_file_uri('/images/project4.png')
+                                        )); ?>"
+                                alt="BugBusters team portfolio website homepage"
                                 loading="lazy">
                         </div>
                         <div class="project-info">
@@ -893,6 +909,12 @@
                                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                                     </svg>
                                     GitHub
+                                </a>
+                                <a href="https://darkgoldenrod-hare-438191.hostingersite.com" class="project-btn" target="_blank" rel="noopener noreferrer">
+                                    Visit project
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M8 7h9v9" />
+                                    </svg>
                                 </a>
                             </div>
                         </div>

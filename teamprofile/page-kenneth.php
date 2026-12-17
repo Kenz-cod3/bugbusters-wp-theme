@@ -20,9 +20,25 @@ $bb_member = array(
     'bio'            => '',                     // <- write a longer "About me" here (empty = uses 'desc')
     'areas'          => array('Web Development', 'Mobile Development', 'Backend & Database', 'IoT & Hardware', 'Tools & Workflow'),
     'tags'           => array('HTML5', 'CSS3', 'JavaScript', 'PHP', 'Laravel', 'WordPress', 'Tailwind', 'Flutter', 'Java', 'React', 'Node.js', 'Python', 'MySQL', 'Arduino', 'Sensors', 'Embedded C', 'Git', 'GitHub', 'Claude Code', 'ChatGPT'),
-    'projects'       => array(
-        // array('title' => 'Project name', 'desc' => 'What it is.', 'url' => 'https://...', 'tags' => array('Laravel', 'MySQL')),
+    'contributions'  => array(
+        array(
+            'title' => 'Frontend Development',
+            'desc'  => 'Builds responsive web and mobile interfaces, turning designs into working screens users can interact with.',
+        ),
+        array(
+            'title' => 'Backend & Database',
+            'desc'  => 'Implements APIs, data models, and server logic that power bookings, accounts, and other core features.',
+        ),
+        array(
+            'title' => 'IoT & Hardware Integration',
+            'desc'  => 'Connects sensors and microcontrollers to the system and handles the data they send.',
+        ),
+        array(
+            'title' => 'Testing & Deployment',
+            'desc'  => 'Debugs features, fixes issues found in testing, and deploys updates to the live system.',
+        ),
     ),
+    'projects'       => bugbusters_featured_projects(),
     'profile'        => '#',                    // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio'      => '',                     // <- optional link to a full portfolio website
     'cv_page'        => 'kenneth-cv',           // on-site CV page (created automatically)

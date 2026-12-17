@@ -18,9 +18,25 @@ $bb_member = array(
     'bio'       => '',                   // <- write a longer "About me" here (empty = uses 'desc')
     'areas'     => array('Technical Writing'),
     'tags'      => array('PowerPoint', 'Grammarly', 'Zotero', 'Word', 'Canva', 'ChatGPT'),
-    'projects'  => array(
-        // array('title' => 'Project name', 'desc' => 'What it is.', 'url' => 'https://...', 'tags' => array('Laravel', 'MySQL')),
+    'contributions' => array(
+        array(
+            'title' => 'Technical Documentation',
+            'desc'  => 'Writes user guides, manuals, and system documentation that make our projects easy to understand and use.',
+        ),
+        array(
+            'title' => 'Reports & Capstone Paper',
+            'desc'  => 'Prepares progress reports, research papers, and presentation content for every project milestone.',
+        ),
+        array(
+            'title' => 'Editing & Formatting',
+            'desc'  => 'Proofreads and formats documents for clarity, consistency, and proper citation.',
+        ),
+        array(
+            'title' => 'Diagrams & Visual Aids',
+            'desc'  => 'Creates flowcharts, diagrams, and visuals that explain how each system works.',
+        ),
     ),
+    'projects'  => bugbusters_featured_projects(),
     'profile'   => '#',                  // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                   // <- optional link to a full portfolio website
     'cv_page'   => 'justin-cv',          // on-site CV page (created automatically)

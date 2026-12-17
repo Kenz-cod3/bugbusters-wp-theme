@@ -17,9 +17,25 @@ $bb_member = array(
     'bio'       => '',                   // <- write a longer "About me" here (empty = uses 'desc')
     'areas'     => array('Tools & Workflow', 'Project Management'),
     'tags'      => array('Git', 'GitHub', 'Claude Code', 'ChatGPT', 'Planning', 'draw.io', 'Google Keep', 'Word', 'PowerPoint', 'Google Meet'),
-    'projects'  => array(
-        // array('title' => 'Project name', 'desc' => 'What it is.', 'url' => 'https://...', 'tags' => array('Laravel', 'MySQL')),
+    'contributions' => array(
+        array(
+            'title' => 'Project Planning & Scheduling',
+            'desc'  => 'Breaks projects into tasks, sets timelines and milestones, and keeps the team working toward clear deadlines.',
+        ),
+        array(
+            'title' => 'Team Coordination',
+            'desc'  => 'Assigns responsibilities, runs check-ins, and makes sure everyone knows what to do next.',
+        ),
+        array(
+            'title' => 'Progress Tracking & Reporting',
+            'desc'  => 'Monitors task status and prepares progress reports so the team can spot delays early and adjust.',
+        ),
+        array(
+            'title' => 'Documentation & Delivery',
+            'desc'  => 'Reviews deliverables against the requirements and makes sure outputs are complete before submission.',
+        ),
     ),
+    'projects'  => bugbusters_featured_projects(),
     'profile'   => '#',                  // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                   // <- optional link to a full portfolio website
     'cv_page'   => 'angel-cv',           // on-site CV page (created automatically)

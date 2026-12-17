@@ -282,6 +282,44 @@ function bugbusters_member_url($slug)
     return $page ? get_permalink($page) : home_url('/' . $slug . '/');
 }
 
+/**
+ * Projects shown on every member's portfolio page.
+ * Keep this in sync with the "Featured projects" section on the homepage.
+ */
+function bugbusters_featured_projects()
+{
+    return array(
+        array(
+            'title' => "Lyn Enia's Travelers Inn",
+            'desc'  => 'A hotel booking system for managing rooms, reservations, guests, and staff, with a live website guests can use to book online.',
+            'url'   => 'https://lyneniatravelersinn.com',
+            'image' => 'project1.png',
+            'tags'  => array('React', 'TypeScript', 'Laravel', 'MySQL'),
+        ),
+        array(
+            'title' => 'Travelers Inn Mobile App',
+            'desc'  => 'A mobile app connected to the Travelers Inn website. Guests use it to book rooms, while housekeepers use it to monitor room status and know which rooms need cleaning.',
+            'url'   => 'https://github.com/Kenz-cod3/capstone-system/tree/main/travelers-mobile',
+            'image' => 'project2.png',
+            'tags'  => array('React Native', 'TypeScript', 'Laravel', 'MySQL'),
+        ),
+        array(
+            'title' => 'IoT Oil Filtration System',
+            'desc'  => 'An IoT-based oil filtration system that uses sensors and a microcontroller to monitor oil condition and automate the filtering process, helping extend oil life and reduce waste.',
+            'url'   => 'https://marvelous-midnightblue-dotterel-58.hostingersite.com/ui/',
+            'image' => 'project3.png',
+            'tags'  => array('Arduino', 'Sensors', 'Embedded C', 'IoT'),
+        ),
+        array(
+            'title' => 'BugBusters Team Portfolio',
+            'desc'  => 'A custom WordPress theme built from scratch to showcase our team, skills, and projects. Features a responsive layout, dark mode, individual member portfolio pages, and a contact form, deployed live with automated updates from GitHub.',
+            'url'   => 'https://darkgoldenrod-hare-438191.hostingersite.com',
+            'image' => 'project4.png',
+            'tags'  => array('WordPress', 'PHP', 'JavaScript', 'CSS3'),
+        ),
+    );
+}
+
 // Create all the pages when the theme is activated.
 function bugbusters_ensure_all_pages()
 {
