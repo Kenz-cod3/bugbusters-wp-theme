@@ -11,7 +11,7 @@
 $bb_cv_member = array(
     'name'      => 'Angel Grace J. Salingay',
     'role'      => 'Project Manager',
-    'photo'     => 'member-02.png',
+    'photo'     => 'member-02.jpg',
     'portfolio' => 'angel',
     'languages' => array('English', 'Filipino', 'Bisaya'),
     'contact'   => array(

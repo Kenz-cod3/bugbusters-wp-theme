@@ -12,15 +12,14 @@
 
     <!-- LOADING SCREEN -->
     <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading">
-        <img
-            src="<?php echo esc_url(get_theme_file_uri('/images/bugbusters-logo.png')); ?>"
-            alt="BugBusters Development Team"
-            class="preloader-logo logo-light">
-        <img
-            src="<?php echo esc_url(get_theme_file_uri('/images/bugbusters-logoD.png')); ?>"
-            alt=""
-            class="preloader-logo logo-dark"
-            aria-hidden="true">
+        <div class="preloader-stage" aria-hidden="true">
+            <div class="preloader-assembly">
+                <span class="preloader-part preloader-part-icon"></span>
+                <span class="preloader-part preloader-part-sep"></span>
+                <span class="preloader-part preloader-part-text"></span>
+            </div>
+            <span class="preloader-shine" aria-hidden="true"></span>
+        </div>
         <div class="preloader-bar" aria-hidden="true"></div>
     </div>
     <noscript>
@@ -36,9 +35,6 @@
     </noscript>
 
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- SCROLL PROGRESS -->
-    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
     <!-- FLOATING PILL HEADER -->
     <header class="site-header" id="site-header">
@@ -116,7 +112,7 @@
          * - 'img'       = the default photo (shown in light mode, and in dark
          *                 mode for members without a dark photo).
          * - 'img_dark'  = OPTIONAL separate dark-mode photo. Only Kenneth has
-         *                 one (member-03.png). For everyone else, leave it ''
+         *                 one (member-03.jpg). For everyone else, leave it ''
          *                 so the same photo is used in both modes.
          */
         $bb_team = array(
@@ -124,8 +120,8 @@
                 'name'     => 'Justin Harvey Jaraula',
                 'role'     => 'Technical Writer',
                 'initials' => 'JH',
-                'img'      => 'member-04.png',
-                'img_dark' => 'member-04glass.png', // no separate dark photo → same in both modes
+                'img'      => 'member-04.jpg',
+                'img_dark' => 'member-04glass.jpg', // no separate dark photo → same in both modes
                 'desc'     => 'Turns complex ideas into clear documentation, reports, and user guides for the team.',
                 'profile'  => '#',
                 'slug'     => 'justin',
@@ -134,8 +130,8 @@
                 'name'     => 'John Micheal Jaranilla',
                 'role'     => 'Analyst',
                 'initials' => 'JM',
-                'img'      => 'member-01.png', // light mode
-                'img_dark' => 'member-01glass.png',      // dark mode
+                'img'      => 'member-01.jpg', // light mode
+                'img_dark' => 'member-01glass.jpg',      // dark mode
                 'desc'     => 'Studies requirements and data to make sure every solution solves the right problem.',
                 'profile'  => '#',
                 'slug'     => 'john',
@@ -144,8 +140,8 @@
                 'name'     => 'Kenneth Carl Milarpis',
                 'role'     => 'Programmer',
                 'initials' => 'KC',
-                'img'      => 'member-03.png', // light mode
-                'img_dark' => 'member-03glass.png',      // dark mode  <-- only Kenneth has this
+                'img'      => 'member-03.jpg', // light mode
+                'img_dark' => 'member-03glass.jpg',      // dark mode  <-- only Kenneth has this
                 'desc'     => 'Writes and tests the code that brings our designs and ideas to life.',
                 'profile'  => '#',
                 'slug'     => 'kenneth',
@@ -154,8 +150,8 @@
                 'name'     => 'Angel Grace Salingay',
                 'role'     => 'Project Manager',
                 'initials' => 'AG',
-                'img'      => 'member-02.png',
-                'img_dark' => 'member-02glass.png', // no separate dark photo → same in both modes
+                'img'      => 'member-02.jpg',
+                'img_dark' => 'member-02glass.jpg', // no separate dark photo → same in both modes
                 'desc'     => 'Plans the schedule, guides the team, and keeps every project on track.',
                 'profile'  => '#',
                 'slug'     => 'angel',
@@ -440,58 +436,57 @@
                     <div class="section-heading">
                         <h2>More than just coders.</h2>
                         <p>
-                            We are a group of aspiring IT professionals driven by
-                            curiosity and the goal of making technology useful.
+                            We are an IT student team from Opol Community College.
+                            We design, build, and document web, mobile, and IoT
+                            systems as one group, from requirements to deployment.
                         </p>
                     </div>
 
                     <div class="about-grid">
 
                         <div class="about-item">
-                            <h3>Innovation</h3>
-                            <p>We turn creative ideas into practical digital solutions.</p>
+                            <h3>Build for real use</h3>
+                            <p>We start from the actual requirement, then keep the interface clear and the system easy to maintain.</p>
                         </div>
 
                         <div class="about-item">
-                            <h3>Collaboration</h3>
-                            <p>We combine our skills to achieve more together.</p>
+                            <h3>Work as one team</h3>
+                            <p>Planning, design, code, data, and documentation overlap, so nothing gets lost between roles.</p>
                         </div>
 
                         <div class="about-item">
-                            <h3>Continuous learning</h3>
-                            <p>We take on new challenges and keep improving our skills.</p>
+                            <h3>Document and improve</h3>
+                            <p>Every project ships with clear documentation, then gets tested, reviewed, and improved.</p>
                         </div>
 
                     </div>
                 </div>
 
-                <!-- bugbusters.dev card -->
-                <div class="about-visual" aria-hidden="true">
-                    <div class="visual-card about-card">
-
-                        <div class="visual-top">
-                            <span class="code-dot red"></span>
-                            <span class="code-dot yellow"></span>
-                            <span class="code-dot green"></span>
-                            <span class="code-label">bugbusters.dev</span>
+                <aside class="about-facts" aria-label="Team at a glance">
+                    <h3 class="about-facts-title">At a glance</h3>
+                    <dl class="about-fact-list">
+                        <div>
+                            <dt>Team</dt>
+                            <dd>BugBusters Development Team</dd>
                         </div>
-
-                        <div class="code-content">
-                            <span class="code-comment">// Our mission</span>
-                            <p><span class="code-purple">const</span> team = {</p>
-                            <p class="code-indent">name: <span class="code-green">"BugBusters"</span>,</p>
-                            <p class="code-indent">passion: <span class="code-green">"Technology"</span>,</p>
-                            <p class="code-indent">mission: <span class="code-green">"Build solutions"</span></p>
-                            <p>};</p>
-
-                            <div class="code-result">
-                                <span class="status-dot"></span>
-                                Ready to innovate<span class="code-cursor"></span>
-                            </div>
+                        <div>
+                            <dt>Based in</dt>
+                            <dd>Alubijid, Misamis Oriental</dd>
                         </div>
-
-                    </div>
-                </div>
+                        <div>
+                            <dt>Program</dt>
+                            <dd>Information Technology</dd>
+                        </div>
+                        <div>
+                            <dt>School</dt>
+                            <dd>Opol Community College</dd>
+                        </div>
+                        <div>
+                            <dt>Focus</dt>
+                            <dd>Web, mobile, IoT, documentation</dd>
+                        </div>
+                    </dl>
+                </aside>
 
             </div>
         </section>
@@ -586,27 +581,16 @@
                     <p>The tools and disciplines we use to bring ideas to life.</p>
                 </div>
 
-                <div class="skills-grid">
-                    <?php foreach ($bb_skills as $skill) : ?>
-                        <article class="skill-card">
-                            <div class="skill-head">
-                                <div class="skill-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <?php echo $skill['icon']; ?>
-                                    </svg>
-                                </div>
+                <div class="skills-list">
+                    <?php foreach ($bb_skills as $i => $skill) : ?>
+                        <article class="skill-row">
+                            <span class="skill-index" aria-hidden="true"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
+                            <div class="skill-main">
                                 <h3><?php echo esc_html($skill['title']); ?></h3>
+                                <p><?php echo esc_html($skill['desc']); ?></p>
                             </div>
-                            <p><?php echo esc_html($skill['desc']); ?></p>
-                            <div class="skill-tech">
-                                <p class="skill-members-label">
-                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="16 18 22 12 16 6" />
-                                        <polyline points="8 6 2 12 8 18" />
-                                    </svg>
-                                    <span>Related technologies</span>
-                                </p>
-                                <ul class="skill-tags">
+                            <div class="skill-side">
+                                <ul class="skill-tags" aria-label="Technologies used">
                                     <?php foreach ($skill['tags'] as $tag) :
                                         $logo = isset($bb_logos[$tag])
                                             ? (preg_match('#^(https?://|data:)#', $bb_logos[$tag]) ? $bb_logos[$tag] : $bb_base . $bb_logos[$tag])
@@ -626,22 +610,9 @@
                                         </li>
                                     <?php endforeach; ?>
                                 </ul>
-                            </div>
 
-                            <?php if (!empty($skill['members'])) : ?>
-                                <div class="skill-members">
-                                    <p class="skill-members-label">
-                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                                            <circle cx="9" cy="7" r="4" />
-                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                                        </svg>
-                                        <?php $member_count = count(array_intersect_key(array_flip($skill['members']), $bb_team)); ?>
-                                        <span><?php echo $member_count > 1 ? 'Related members' : 'Related member'; ?></span>
-                                        <span class="skill-count" aria-label="<?php echo esc_attr($member_count); ?> related <?php echo $member_count > 1 ? 'members' : 'member'; ?>"><?php echo esc_html($member_count); ?></span>
-                                    </p>
-                                    <div class="skill-members-row">
+                                <?php if (!empty($skill['members'])) : ?>
+                                    <div class="skill-members">
                                         <div class="avatar-stack">
                                             <?php foreach ($skill['members'] as $idx) :
                                                 if (!isset($bb_team[$idx])) continue;
@@ -684,8 +655,8 @@
                                             ?>
                                         </span>
                                     </div>
-                                </div>
-                            <?php endif; ?>
+                                <?php endif; ?>
+                            </div>
                         </article>
                     <?php endforeach; ?>
                 </div>
@@ -774,15 +745,23 @@
                     <p>Academic projects, experiments, and digital creations.</p>
                 </div>
 
+                <!-- Project details shown in the "Details" modal.
+                     Example values only — edit per project:
+                     data-place = where it was made/done
+                     data-year  = when it was completed
+                     data-role  = your role in the project -->
                 <div class="project-grid">
 
-                    <article class="project-card">
+                    <article class="project-card"
+                        data-place="Opol Community College — Capstone Project"
+                        data-year="2025"
+                        data-role="Full-stack Developer">
                         <div class="project-preview preview-one has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
-                                            filemtime(get_theme_file_path('/images/project1.png')),
-                                            get_theme_file_uri('/images/project1.png')
+                                            filemtime(get_theme_file_path('/images/project1.jpg')),
+                                            get_theme_file_uri('/images/project1.jpg')
                                         )); ?>"
                                 alt="Lyn Enia's Travelers Inn website homepage"
                                 loading="lazy">
@@ -798,7 +777,7 @@
                                 <li>MySQL</li>
                             </ul>
                             <div class="project-actions">
-                                <a href="#contact" class="project-btn project-btn-primary">Details</a>
+                                <button type="button" class="project-btn project-btn-primary" data-project-details aria-haspopup="dialog">Details</button>
                                 <a href="https://github.com/Kenz-cod3/capstone-system/tree/main/capstone_backend" class="project-btn" target="_blank" rel="noopener noreferrer">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
                                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -815,13 +794,16 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article class="project-card"
+                        data-place="Opol Community College — Capstone Project"
+                        data-year="2025"
+                        data-role="Mobile Developer">
                         <div class="project-preview preview-two has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
-                                            filemtime(get_theme_file_path('/images/project2.png')),
-                                            get_theme_file_uri('/images/project2.png')
+                                            filemtime(get_theme_file_path('/images/project2.jpg')),
+                                            get_theme_file_uri('/images/project2.jpg')
                                         )); ?>"
                                 alt="Travelers Inn mobile app home screen and sign-in screen"
                                 loading="lazy">
@@ -837,7 +819,7 @@
                                 <li>MySQL</li>
                             </ul>
                             <div class="project-actions">
-                                <a href="#contact" class="project-btn project-btn-primary">Details</a>
+                                <button type="button" class="project-btn project-btn-primary" data-project-details aria-haspopup="dialog">Details</button>
                                 <a href="https://github.com/Kenz-cod3/capstone-system/tree/main/travelers-mobile" class="project-btn" target="_blank" rel="noopener noreferrer">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
                                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -848,13 +830,16 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article class="project-card"
+                        data-place="Opol Community College — Capstone Project"
+                        data-year="2025"
+                        data-role="IoT Developer">
                         <div class="project-preview preview-three has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
-                                            filemtime(get_theme_file_path('/images/project3.png')),
-                                            get_theme_file_uri('/images/project3.png')
+                                            filemtime(get_theme_file_path('/images/project3.jpg')),
+                                            get_theme_file_uri('/images/project3.jpg')
                                         )); ?>"
                                 alt="Smart Filtration Monitor dashboard for the IoT oil filtration system"
                                 loading="lazy">
@@ -870,7 +855,7 @@
                                 <li>IoT</li>
                             </ul>
                             <div class="project-actions">
-                                <a href="#contact" class="project-btn project-btn-primary">Details</a>
+                                <button type="button" class="project-btn project-btn-primary" data-project-details aria-haspopup="dialog">Details</button>
                                 <a href="<?php echo esc_url('https://marvelous-midnightblue-dotterel-58.hostingersite.com/ui/'); ?>" class="project-btn" target="_blank" rel="noopener noreferrer">
                                     View project
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -881,13 +866,16 @@
                         </div>
                     </article>
 
-                    <article class="project-card">
+                    <article class="project-card"
+                        data-place="Opol Community College — Team Project"
+                        data-year="2026"
+                        data-role="Web Developer">
                         <div class="project-preview preview-four has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
-                                            filemtime(get_theme_file_path('/images/project4.png')),
-                                            get_theme_file_uri('/images/project4.png')
+                                            filemtime(get_theme_file_path('/images/project4.jpg')),
+                                            get_theme_file_uri('/images/project4.jpg')
                                         )); ?>"
                                 alt="BugBusters team portfolio website homepage"
                                 loading="lazy">
@@ -903,7 +891,7 @@
                                 <li>CSS3</li>
                             </ul>
                             <div class="project-actions">
-                                <a href="#contact" class="project-btn project-btn-primary">Details</a>
+                                <button type="button" class="project-btn project-btn-primary" data-project-details aria-haspopup="dialog">Details</button>
                                 <a href="https://github.com/Kenz-cod3/bugbusters-portfolio" class="project-btn" target="_blank" rel="noopener noreferrer">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
                                         <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -945,12 +933,34 @@
 
     </main>
 
+    <!-- PROJECT DETAILS DIALOG -->
+    <dialog class="project-modal" id="project-modal" aria-labelledby="project-modal-title">
+        <div class="project-modal-inner">
+            <button type="button" class="project-modal-close" data-modal-close aria-label="Close project details">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="project-modal-media">
+                <img id="project-modal-img" src="" alt="">
+            </div>
+            <div class="project-modal-body">
+                <span class="project-category" id="project-modal-category"></span>
+                <h3 id="project-modal-title"></h3>
+                <p id="project-modal-desc"></p>
+                <dl class="project-facts" id="project-modal-facts" hidden></dl>
+                <ul class="project-stack" id="project-modal-stack" aria-label="Technologies used"></ul>
+                <div class="project-actions" id="project-modal-actions"></div>
+            </div>
+        </div>
+    </dialog>
+
     <!-- FOOTER -->
     <?php
     $bb_socials = array(
         array(
             'name' => 'GitHub',
-            'url'  => '#',
+            'url'  => 'https://github.com/Kenz-cod3',
             'path' => 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
         ),
         array(

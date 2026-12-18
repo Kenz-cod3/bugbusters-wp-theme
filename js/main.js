@@ -2,7 +2,7 @@
     'use strict';
 
     /* ---------- Loading screen ---------- */
-    var MIN_SHOW = 700;   // show the loader at least this long (ms)
+    var MIN_SHOW = 1600;  // show the loader at least this long (ms) so the logo animation plays
     var MAX_WAIT = 6000;  // never block the page longer than this (ms)
     var startTime = Date.now();
     var loaderDone = false;
@@ -10,7 +10,88 @@
     function hideLoader() {
         if (loaderDone) return;
         loaderDone = true;
-        document.body.classList.add('is-loaded');
+        flyLogoToNavbar();
+    }
+
+    /* Smooth flight: loader logo glides into the navbar logo position */
+    function flyLogoToNavbar() {
+        var body = document.body;
+        var preloader = document.getElementById('preloader');
+        var stage = preloader ? preloader.querySelector('.preloader-stage') : null;
+        var header = document.getElementById('site-header') || document.querySelector('.site-header');
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!stage || !header || prefersReduced) {
+            body.classList.add('is-loaded');
+            return;
+        }
+
+        var logos = header.querySelectorAll('.logo-image');
+        var targetLogo = null;
+        for (var i = 0; i < logos.length; i++) {
+            if (logos[i].getBoundingClientRect().width) {
+                targetLogo = logos[i];
+                break;
+            }
+        }
+
+        if (!targetLogo) {
+            body.classList.add('is-loaded');
+            return;
+        }
+
+        var from = stage.getBoundingClientRect();
+        var to = targetLogo.getBoundingClientRect();
+
+        if (!from.width || !from.height || !to.width || !to.height) {
+            body.classList.add('is-loaded');
+            return;
+        }
+
+        var fly = document.createElement('img');
+        fly.className = 'preloader-fly';
+        fly.setAttribute('aria-hidden', 'true');
+        fly.setAttribute('alt', '');
+        fly.src = targetLogo.currentSrc || targetLogo.src || targetLogo.getAttribute('src');
+        fly.style.left = to.left + 'px';
+        fly.style.top = to.top + 'px';
+        fly.style.width = to.width + 'px';
+        fly.style.height = to.height + 'px';
+
+        var scale = from.width / to.width;
+        var dx = from.left - to.left;
+        var dy = from.top - to.top;
+        var landed = false;
+
+        function land() {
+            if (landed) return;
+            landed = true;
+            body.classList.remove('logo-flying');
+            if (fly.parentNode) fly.parentNode.removeChild(fly);
+        }
+
+        body.classList.add('logo-flying');
+        body.appendChild(fly);
+        body.classList.add('is-loaded');
+
+        if (typeof fly.animate === 'function') {
+            var flight = fly.animate(
+                [
+                    { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')' },
+                    { transform: 'translate(0px, 0px) scale(1)' }
+                ],
+                {
+                    duration: 760,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    fill: 'forwards'
+                }
+            );
+            flight.onfinish = land;
+            flight.oncancel = land;
+            setTimeout(land, 1200); // safety net
+        } else {
+            setTimeout(land, 0);
+        }
     }
 
     function finishLoading() {
@@ -683,8 +764,8 @@
             { selector: '.tech-marquee', variant: 'fade', step: 0 },
             { selector: '.section-heading', variant: 'up', step: 0 },
             { selector: '.about-item', variant: 'up', step: 80 },
-            { selector: '.about-visual', variant: 'zoom', step: 0 },
-            { selector: '.skill-card', variant: 'up', step: 70 },
+            { selector: '.about-facts', variant: 'up', step: 0 },
+            { selector: '.skill-row', variant: 'up', step: 70 },
             { selector: '.team-card', variant: 'zoom', step: 80 },
             { selector: '.project-card', variant: 'up', step: 90 },
             { selector: '.contact-content > *', variant: 'up', step: 80, sequential: true },
@@ -1418,4 +1499,103 @@
 
     updateHeader();
     setActive();
+})();
+/* ---------- Project details dialog ---------- */
+(function initProjectDetails() {
+    var modal = document.getElementById('project-modal');
+    if (!modal || typeof modal.showModal !== 'function') return;
+
+    var mImg   = modal.querySelector('#project-modal-img');
+    var mMedia = modal.querySelector('.project-modal-media');
+    var mCat   = modal.querySelector('#project-modal-category');
+    var mTitle = modal.querySelector('#project-modal-title');
+    var mDesc  = modal.querySelector('#project-modal-desc');
+    var mFacts = modal.querySelector('#project-modal-facts');
+    var mStack = modal.querySelector('#project-modal-stack');
+    var mActs  = modal.querySelector('#project-modal-actions');
+
+    function fill(card) {
+        var img   = card.querySelector('.project-preview img');
+        var cat   = card.querySelector('.project-category');
+        var title = card.querySelector('.project-info h3');
+        var desc  = card.querySelector('.project-info > p');
+        var stack = card.querySelector('.project-stack');
+        var acts  = card.querySelector('.project-actions');
+
+        if (img && img.getAttribute('src')) {
+            mImg.src = img.getAttribute('src');
+            mImg.alt = img.getAttribute('alt') || '';
+            mMedia.hidden = false;
+        } else {
+            mImg.removeAttribute('src');
+            mImg.alt = '';
+            mMedia.hidden = true;
+        }
+
+        mCat.textContent = cat ? cat.textContent.trim() : '';
+        mTitle.textContent = title ? title.textContent.trim() : '';
+        mDesc.textContent = desc ? desc.textContent.trim() : '';
+
+        if (mFacts) {
+            mFacts.innerHTML = '';
+            [
+                { key: 'place', label: 'Where' },
+                { key: 'year', label: 'Completed' },
+                { key: 'role', label: 'Role' }
+            ].forEach(function (fact) {
+                var value = (card.getAttribute('data-' + fact.key) || '').trim();
+                if (!value) return;
+                var row = document.createElement('div');
+                row.className = 'project-fact';
+                var dt = document.createElement('dt');
+                dt.textContent = fact.label;
+                var dd = document.createElement('dd');
+                dd.textContent = value;
+                row.appendChild(dt);
+                row.appendChild(dd);
+                mFacts.appendChild(row);
+            });
+            mFacts.hidden = mFacts.children.length === 0;
+        }
+
+        mStack.innerHTML = '';
+        if (stack) {
+            Array.prototype.forEach.call(stack.children, function (li) {
+                var item = document.createElement('li');
+                item.textContent = li.textContent.trim();
+                mStack.appendChild(item);
+            });
+        }
+
+        mActs.innerHTML = '';
+        if (acts) {
+            Array.prototype.forEach.call(acts.children, function (el) {
+                if (el.hasAttribute('data-project-details')) return;
+                var link = el.cloneNode(true);
+                link.addEventListener('click', function () {
+                    if (modal.open) modal.close();
+                });
+                mActs.appendChild(link);
+            });
+        }
+    }
+
+    document.querySelectorAll('[data-project-details]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var card = btn.closest('.project-card');
+            if (!card) return;
+            fill(card);
+            modal.showModal();
+        });
+    });
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.close();
+    });
+
+    modal.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            modal.close();
+        });
+    });
 })();

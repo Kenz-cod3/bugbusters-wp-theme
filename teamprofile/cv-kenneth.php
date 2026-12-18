@@ -11,7 +11,7 @@
 $bb_cv_member = array(
     'name'      => 'Kenneth Carl M. Milarpis',
     'role'      => 'Programmer',
-    'photo'     => 'member-03.png',
+    'photo'     => 'member-03.jpg',
     'portfolio' => 'kenneth',
     'languages' => array('English', 'Filipino', 'Bisaya'),
     'contact'   => array(

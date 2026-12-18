@@ -11,7 +11,7 @@
 $bb_cv_member = array(
     'name'      => 'John Micheal C. Jaranilla',
     'role'      => 'Analyst',
-    'photo'     => 'member-01.png',
+    'photo'     => 'member-01.jpg',
     'portfolio' => 'john',
     'languages' => array('English', 'Filipino', 'Bisaya'),
     'contact'   => array(

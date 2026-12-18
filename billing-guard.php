@@ -28,9 +28,9 @@ if (!defined('ABSPATH')) {
 
 /* ---------- Settings: edit here ---------- */
 
-// true = guard ON, false = guard OFF (client has paid)
+// true = guard ON, false = guard OFF (final version / presentation)
 if (!defined('BB_BILLING_GUARD')) {
-    define('BB_BILLING_GUARD', true);
+    define('BB_BILLING_GUARD', false);
 }
 
 $GLOBALS['bb_guard'] = array(

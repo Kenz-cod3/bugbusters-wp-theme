@@ -11,13 +11,15 @@
 $bb_member = array(
     'name'      => 'John Micheal Jaranilla',
     'role'      => 'Analyst',
+    'location'  => 'Zone 3 Lanao, Alubijid, Misamis Oriental',
     'initials'  => 'JM',
-    'img'       => 'member-01.png',   // light mode photo
-    'img_dark'  => 'member-01glass.png',        // dark mode photo
-    'img_hover'      => 'member-01hover.png',   // light mode hover photo 
-    'img_hover_dark' => 'member-01hoverD.png',  // dark mode hover photo
+    'img'       => 'member-01.jpg',   // light mode photo
+    'img_dark'  => 'member-01glass.jpg',        // dark mode photo
+    'img_hover'      => 'member-01hover.jpg',   // light mode hover photo 
+    'img_hover_dark' => 'member-01hoverD.jpg',  // dark mode hover photo
     'desc'      => 'Studies requirements and data to make sure every solution solves the right problem.',
-    'bio'       => '',                     // <- write a longer "About me" here (empty = uses 'desc')
+    'bio'       => 'John Micheal Jaranilla is the Analyst of BugBusters and an Information Technology student at Opol Community College. He gathers and organizes requirements, maps workflows and data flow, and validates outputs to make sure every solution addresses the real problem. He also researches tools and recommends the best approach for each project.',
+    'objective' => 'To grow as a systems analyst who turns business needs into clear, well-tested, and practical IT solutions.',
     'areas'     => array('Backend & Database', 'UI/UX Design'),
     'tags'      => array('PHP', 'Node.js', 'Python', 'MySQL', 'draw.io', 'Figma', 'Wireframing', 'Prototyping'),
     'contributions' => array(
@@ -38,6 +40,7 @@ $bb_member = array(
             'desc'  => 'Compares tools, approaches, and best practices, then recommends the best option for each project.',
         ),
     ),
+    'achievements' => array(),              // optional: array(array('title' => '...', 'year' => '2025', 'desc' => '...'))
     'projects'  => bugbusters_featured_projects(),
     'profile'   => '#',                    // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                     // <- optional link to a full portfolio website

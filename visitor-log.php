@@ -576,7 +576,7 @@ function bugbusters_visits_geo_footer()
             var box = document.createElement('div');
             box.setAttribute('role', 'dialog');
             box.setAttribute('aria-label', 'Location request');
-            box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9999;max-width:320px;padding:16px;border-radius:16px;background:#fff;color:#12261f;box-shadow:0 10px 30px rgba(0,0,0,.18);font:500 14px/1.5 Manrope,system-ui,sans-serif;';
+            box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9999;max-width:320px;padding:16px;border-radius:16px;background:#fff;color:#12261f;box-shadow:0 10px 30px rgba(0,0,0,.18);font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;';
             box.innerHTML = '<p style="margin:0 0 12px;">Allow us to see your approximate location? It is used only to understand where our visitors come from.</p>' +
                 '<div style="display:flex;gap:8px;">' +
                 '<button type="button" id="bb-geo-yes" style="flex:1;padding:8px 12px;border:0;border-radius:999px;background:#0b7a52;color:#fff;font:inherit;cursor:pointer;">Allow</button>' +

@@ -11,11 +11,13 @@
 $bb_member = array(
     'name'      => 'Justin Harvey Jaraula',
     'role'      => 'Technical Writer',
+    'location'  => 'Zone 4 Poblacion, Alubijid, Misamis Oriental',
     'initials'  => 'JH',
-    'img'       => 'member-04.png',
-    'img_dark'  => 'member-04glass.png',                 // photo in images/ (or images/team/)
+    'img'       => 'member-04.jpg',
+    'img_dark'  => 'member-04glass.jpg',                 // photo in images/ (or images/team/)
     'desc'      => 'Turns complex ideas into clear documentation, reports, and user guides for the team.',
-    'bio'       => '',                   // <- write a longer "About me" here (empty = uses 'desc')
+    'bio'       => 'Justin Harvey Jaraula is the Technical Writer of BugBusters and an Information Technology student at Opol Community College. He turns complex systems into clear documentation, user guides, reports, and research papers. He also creates flowcharts, diagrams, and visuals that help explain how each project works.',
+    'objective' => 'To become a technical writer who makes complex technology clear, accurate, and easy to use.',
     'areas'     => array('Technical Writing'),
     'tags'      => array('PowerPoint', 'Grammarly', 'Zotero', 'Word', 'Canva', 'ChatGPT'),
     'contributions' => array(
@@ -36,6 +38,7 @@ $bb_member = array(
             'desc'  => 'Creates flowcharts, diagrams, and visuals that explain how each system works.',
         ),
     ),
+    'achievements' => array(),            // optional: array(array('title' => '...', 'year' => '2025', 'desc' => '...'))
     'projects'  => bugbusters_featured_projects(),
     'profile'   => '#',                  // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                   // <- optional link to a full portfolio website

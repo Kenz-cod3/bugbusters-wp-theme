@@ -11,7 +11,7 @@
 $bb_cv_member = array(
     'name'      => 'Justin Harvey M. Jaraula',
     'role'      => 'Technical Writer',
-    'photo'     => 'member-04.png',
+    'photo'     => 'member-04.jpg',
     'portfolio' => 'justin',
     'languages' => array('English', 'Filipino', 'Bisaya'),
     'contact'   => array(

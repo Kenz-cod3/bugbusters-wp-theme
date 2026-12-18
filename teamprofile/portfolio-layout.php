@@ -27,6 +27,7 @@ if (!isset($bb_member) || !is_array($bb_member)) {
 $bb_member = wp_parse_args($bb_member, array(
     'name'           => '',
     'role'           => '',
+    'location'       => '',
     'initials'       => '',
     'img'            => '',
     'img_dark'       => '',
@@ -34,9 +35,11 @@ $bb_member = wp_parse_args($bb_member, array(
     'img_hover_dark' => '',
     'desc'           => '',
     'bio'            => '',
+    'objective'      => '',
     'areas'          => array(),
     'tags'           => array(),
     'contributions'  => array(),
+    'achievements'   => array(),
     'projects'       => array(),
     'cv'             => '',
     'cv_page'        => '',
@@ -179,7 +182,7 @@ $bb_github_path = 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.38
 $bb_socials = array(
     array(
         'name' => 'GitHub',
-        'url'  => '#', // e.g. https://github.com/your-team
+        'url'  => 'https://github.com/Kenz-cod3',
         'path' => $bb_github_path,
     ),
     array(
@@ -337,6 +340,15 @@ $bb_socials = array(
                         <div class="mp-title">
                             <h1 class="mp-name"><?php echo esc_html($bb_member['name']); ?></h1>
                             <p class="mp-role"><?php echo esc_html($bb_member['role']); ?></p>
+                            <?php if (!empty($bb_member['location'])) : ?>
+                                <p class="mp-location">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span><?php echo esc_html($bb_member['location']); ?></span>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <p class="mp-desc"><?php echo esc_html($bb_member['desc']); ?></p>
@@ -408,6 +420,13 @@ $bb_socials = array(
                             <div class="mp-about-text">
                                 <?php echo wp_kses_post(wpautop(esc_html($bb_lead))); ?>
                             </div>
+
+                            <?php if ($bb_member['objective'] !== '') : ?>
+                                <div class="mp-objective">
+                                    <h3 class="mp-sub">Career objective</h3>
+                                    <p><?php echo esc_html($bb_member['objective']); ?></p>
+                                </div>
+                            <?php endif; ?>
 
                             <?php
                             $bb_has_profile   = ($bb_member['profile'] !== '' && $bb_member['profile'] !== '#');
@@ -489,6 +508,25 @@ $bb_socials = array(
                                 <p class="mp-empty">Contributions will be added soon.</p>
                             <?php endif; ?>
                         </section>
+
+                        <?php if (!empty($bb_member['achievements'])) : ?>
+                            <section class="mp-card" aria-labelledby="mp-ach-title">
+                                <h2 id="mp-ach-title">Certificates &amp; achievements</h2>
+                                <ul class="mp-ach">
+                                    <?php foreach ($bb_member['achievements'] as $ach) : ?>
+                                        <li>
+                                            <h3><?php echo esc_html(isset($ach['title']) ? $ach['title'] : ''); ?></h3>
+                                            <?php if (!empty($ach['year'])) : ?>
+                                                <span class="mp-ach-year"><?php echo esc_html($ach['year']); ?></span>
+                                            <?php endif; ?>
+                                            <?php if (!empty($ach['desc'])) : ?>
+                                                <p class="mp-job-desc"><?php echo esc_html($ach['desc']); ?></p>
+                                            <?php endif; ?>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </section>
+                        <?php endif; ?>
 
                         <section class="mp-card mp-projects-card" aria-labelledby="mp-proj-title">
                             <?php

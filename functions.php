@@ -125,7 +125,7 @@ function bugbusters_enqueue_assets()
     // Google Font
     wp_enqueue_style(
         'bugbusters-fonts',
-        'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
         array(),
         null
     );
@@ -293,28 +293,28 @@ function bugbusters_featured_projects()
             'title' => "Lyn Enia's Travelers Inn",
             'desc'  => 'A hotel booking system for managing rooms, reservations, guests, and staff, with a live website guests can use to book online.',
             'url'   => 'https://lyneniatravelersinn.com',
-            'image' => 'project1.png',
+            'image' => 'project1.jpg',
             'tags'  => array('React', 'TypeScript', 'Laravel', 'MySQL'),
         ),
         array(
             'title' => 'Travelers Inn Mobile App',
             'desc'  => 'A mobile app connected to the Travelers Inn website. Guests use it to book rooms, while housekeepers use it to monitor room status and know which rooms need cleaning.',
             'url'   => 'https://github.com/Kenz-cod3/capstone-system/tree/main/travelers-mobile',
-            'image' => 'project2.png',
+            'image' => 'project2.jpg',
             'tags'  => array('React Native', 'TypeScript', 'Laravel', 'MySQL'),
         ),
         array(
             'title' => 'IoT Oil Filtration System',
             'desc'  => 'An IoT-based oil filtration system that uses sensors and a microcontroller to monitor oil condition and automate the filtering process, helping extend oil life and reduce waste.',
             'url'   => 'https://marvelous-midnightblue-dotterel-58.hostingersite.com/ui/',
-            'image' => 'project3.png',
+            'image' => 'project3.jpg',
             'tags'  => array('Arduino', 'Sensors', 'Embedded C', 'IoT'),
         ),
         array(
             'title' => 'BugBusters Team Portfolio',
             'desc'  => 'A custom WordPress theme built from scratch to showcase our team, skills, and projects. Features a responsive layout, dark mode, individual member portfolio pages, and a contact form, deployed live with automated updates from GitHub.',
             'url'   => 'https://darkgoldenrod-hare-438191.hostingersite.com',
-            'image' => 'project4.png',
+            'image' => 'project4.jpg',
             'tags'  => array('WordPress', 'PHP', 'JavaScript', 'CSS3'),
         ),
     );
@@ -386,6 +386,7 @@ function bugbusters_chat_knowledge()
                 'keys'   => array('justin', 'harvey', 'jaraula'),
                 'name'   => 'Justin Harvey Jaraula',
                 'role'   => 'Technical Writer',
+                'location' => 'Zone 4 Poblacion, Alubijid, Misamis Oriental',
                 'about'  => 'Turns complex ideas into clear documentation, reports, and user guides.',
                 'skills' => 'PowerPoint, Grammarly, Zotero, Word, Canva',
             ),
@@ -394,6 +395,7 @@ function bugbusters_chat_knowledge()
                 'keys'   => array('john', 'micheal', 'jaranilla'),
                 'name'   => 'John Micheal Jaranilla',
                 'role'   => 'Analyst',
+                'location' => 'Zone 3 Lanao, Alubijid, Misamis Oriental',
                 'about'  => 'Studies requirements and data to make sure every solution solves the right problem.',
                 'skills' => 'PHP, Node.js, Python, MySQL, Figma, Wireframing, Prototyping',
             ),
@@ -402,6 +404,7 @@ function bugbusters_chat_knowledge()
                 'keys'   => array('kenneth', 'carl', 'milarpis'),
                 'name'   => 'Kenneth Carl Milarpis',
                 'role'   => 'Programmer',
+                'location' => 'Zone 5 Sampatulog, Alubijid, Misamis Oriental',
                 'about'  => 'Writes and tests the code that brings our designs and ideas to life.',
                 'skills' => 'HTML5, CSS3, JavaScript, PHP, Laravel, WordPress, Tailwind, Flutter, Java, React, Node.js, Python, MySQL, Arduino, Embedded C, Git',
             ),
@@ -410,6 +413,7 @@ function bugbusters_chat_knowledge()
                 'keys'   => array('angel', 'grace', 'salingay'),
                 'name'   => 'Angel Grace Salingay',
                 'role'   => 'Project Manager',
+                'location' => 'Zone 3 Lanao, Alubijid, Misamis Oriental',
                 'about'  => 'Plans the schedule, guides the team, and keeps every project on track.',
                 'skills' => 'Git, GitHub, Planning, Trello, Jira, Notion',
             ),
@@ -515,7 +519,11 @@ function bugbusters_chat_system_prompt()
         . "Team members:\n";
 
     foreach ($k['members'] as $m) {
-        $text .= '- ' . $m['name'] . ' (' . $m['role'] . '): ' . $m['about'] . ' Skills: ' . $m['skills'] . ".\n";
+        $text .= '- ' . $m['name'] . ' (' . $m['role'] . '): ' . $m['about'] . ' Skills: ' . $m['skills'] . '.';
+        if (!empty($m['location'])) {
+            $text .= ' Location: ' . $m['location'] . '.';
+        }
+        $text .= "\n";
     }
     $text .= "\nContact page: " . bugbusters_contact_url() . "\n";
 

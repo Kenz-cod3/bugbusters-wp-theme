@@ -10,11 +10,13 @@
 $bb_member = array(
     'name'      => 'Angel Grace Salingay',
     'role'      => 'Project Manager',
+    'location'  => 'Zone 3 Lanao, Alubijid, Misamis Oriental',
     'initials'  => 'AG',
-    'img'       => 'member-02.png',
-    'img_dark'  => 'member-02glass.png',                // photo in images/ (or images/team/)
+    'img'       => 'member-02.jpg',
+    'img_dark'  => 'member-02glass.jpg',                // photo in images/ (or images/team/)
     'desc'      => 'Plans the schedule, guides the team, and keeps every project on track.',
-    'bio'       => '',                   // <- write a longer "About me" here (empty = uses 'desc')
+    'bio'       => 'Angel Grace Salingay is the Project Manager of BugBusters and an Information Technology student at Opol Community College. She plans project schedules, assigns tasks, and coordinates the team to keep every milestone on track. She makes sure outputs meet the requirements and are delivered on time.',
+    'objective' => 'To become a reliable IT project manager who leads organized, collaborative teams in delivering practical digital solutions.',
     'areas'     => array('Tools & Workflow', 'Project Management'),
     'tags'      => array('Git', 'GitHub', 'Claude Code', 'ChatGPT', 'Planning', 'draw.io', 'Google Keep', 'Word', 'PowerPoint', 'Google Meet'),
     'contributions' => array(
@@ -35,6 +37,7 @@ $bb_member = array(
             'desc'  => 'Reviews deliverables against the requirements and makes sure outputs are complete before submission.',
         ),
     ),
+    'achievements' => array(),            // optional: array(array('title' => '...', 'year' => '2025', 'desc' => '...'))
     'projects'  => bugbusters_featured_projects(),
     'profile'   => '#',                  // <- Facebook / LinkedIn / GitHub link ('#' = hidden)
     'portfolio' => '',                   // <- optional link to a full portfolio website
