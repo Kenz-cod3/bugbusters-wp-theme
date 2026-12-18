@@ -2494,11 +2494,6 @@ html[data-theme="dark"] .preview-three {
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
-  transition: transform 0.25s ease;
-}
-
-.tech-item:hover {
-  transform: scale(1.18);
 }
 
 .tech-item img {
@@ -2509,6 +2504,14 @@ html[data-theme="dark"] .preview-three {
   pointer-events: none;
   -webkit-user-drag: none;
   user-drag: none;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.tech-item:hover img {
+  filter: none;
+  opacity: 1;
 }
 
 html[data-theme="dark"] .tech-item img {
