@@ -4250,16 +4250,20 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
    ABOUT: statement + team fact sheet
 ======================================== */
 
+.about.section-padding {
+  padding: 140px 0;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-  align-items: start;
-  gap: 72px;
+  align-items: center;
+  gap: clamp(80px, 10vw, 140px);
 }
 
 .about-main .section-heading {
   max-width: 640px;
-  margin-bottom: 36px;
+  margin-bottom: 56px;
 }
 
 .about-main .about-grid {
@@ -4273,9 +4277,9 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
 .about-main .about-item {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 18px;
-  row-gap: 6px;
-  padding: 22px 0 24px;
+  column-gap: 24px;
+  row-gap: 10px;
+  padding: 34px 0 36px;
   border-top: 0;
   border-bottom: 1px solid var(--line);
   background: none;
@@ -4319,12 +4323,12 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
 }
 
 .about-facts {
-  padding-top: 22px;
+  padding-top: 26px;
   border-top: 2px solid var(--ink);
 }
 
 .about-facts-title {
-  margin: 0 0 18px;
+  margin: 0 0 28px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -4338,9 +4342,9 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
 
 .about-fact-list > div {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 16px;
-  padding: 13px 0;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 24px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -4364,9 +4368,13 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
     min-height: 430px;
   }
 
+  .about.section-padding {
+    padding: 100px 0;
+  }
+
   .about-layout {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 60px;
   }
 
   .about-facts {
@@ -4404,15 +4412,25 @@ html[data-theme="dark"] .pill.has-dark .pill-img-dark {
     display: none;
   }
 
+  .about.section-padding {
+    padding: 76px 0;
+  }
+
+  .about-main .section-heading {
+    margin-bottom: 40px;
+  }
+
   .about-main .about-item {
     grid-template-columns: 32px minmax(0, 1fr);
-    column-gap: 14px;
-    padding: 18px 0 20px;
+    column-gap: 16px;
+    row-gap: 8px;
+    padding: 26px 0 28px;
   }
 
   .about-fact-list > div {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
   }
 }
 
