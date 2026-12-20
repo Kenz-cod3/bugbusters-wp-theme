@@ -2357,7 +2357,12 @@ html[data-theme="dark"] .projects {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  width: fit-content;
+  margin: 20px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
 }
 
 .projects-dot {
