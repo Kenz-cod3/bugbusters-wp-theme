@@ -176,7 +176,25 @@ function bugbusters_required_pages()
 }
 
 /**
+ * Old slugs/templates kept from earlier versions of the theme.
+ * If one of these pages still exists on the live site after an update,
+ * bugbusters_find_page() upgrades it in place instead of leaving a
+ * broken URL that WordPress' 404 guesser redirects to the wrong page.
+ * target slug => array('slugs' => array(...), 'templates' => array(...))
+ */
+function bugbusters_legacy_pages()
+{
+    return array(
+        'justin' => array(
+            'slugs'     => array('justine'),
+            'templates' => array('teamprofile/page-justine.php'),
+        ),
+    );
+}
+
+/**
  * Finds a published page: first by its template, then by its slug.
+ * Also upgrades legacy pages (old slug/template) to the current one.
  * Returns a WP_Post or null.
  */
 function bugbusters_find_page($slug)
@@ -217,8 +235,60 @@ function bugbusters_find_page($slug)
         ) {
             update_post_meta($page->ID, '_wp_page_template', $pages[$slug][1]);
         }
+
+        return $cache[$slug];
     }
 
+    // Live site still has the page under an old slug/template (e.g. "justine")?
+    // Rename it in place so /justin/ exists and /justin/ never 404-guesses to /justin-cv/.
+    $legacy = bugbusters_legacy_pages();
+    if (!isset($legacy[$slug])) {
+        return null;
+    }
+
+    $legacy_page = null;
+
+    if (!empty($legacy[$slug]['templates'])) {
+        foreach ($legacy[$slug]['templates'] as $legacy_template) {
+            $legacy_found = get_posts(array(
+                'post_type'      => 'page',
+                'post_status'    => array('publish', 'draft', 'pending', 'private'),
+                'meta_key'       => '_wp_page_template',
+                'meta_value'     => $legacy_template,
+                'posts_per_page' => 1,
+                'no_found_rows'  => true,
+            ));
+            if (!empty($legacy_found)) {
+                $legacy_page = $legacy_found[0];
+                break;
+            }
+        }
+    }
+
+    if (!$legacy_page && !empty($legacy[$slug]['slugs'])) {
+        foreach ($legacy[$slug]['slugs'] as $legacy_slug) {
+            $candidate = get_page_by_path($legacy_slug);
+            if ($candidate) {
+                $legacy_page = $candidate;
+                break;
+            }
+        }
+    }
+
+    if (!$legacy_page) {
+        return null;
+    }
+
+    wp_update_post(array(
+        'ID'          => $legacy_page->ID,
+        'post_title'  => $pages[$slug][0],
+        'post_name'   => $slug,
+        'post_status' => 'publish',
+    ));
+    update_post_meta($legacy_page->ID, '_wp_page_template', $pages[$slug][1]);
+    clean_post_cache($legacy_page->ID);
+
+    $cache[$slug] = get_post($legacy_page->ID);
     return $cache[$slug];
 }
 
@@ -341,18 +411,31 @@ function bugbusters_pages_404_rescue()
         return;
     }
 
-    $slug = trim($wp->request, '/');
-    if (!isset(bugbusters_required_pages()[$slug])) {
-        return;
+    $slug     = trim($wp->request, '/');
+    $required = bugbusters_required_pages();
+
+    if (isset($required[$slug])) {
+        $id = bugbusters_ensure_page($slug);
+        if ($id) {
+            wp_safe_redirect(get_permalink($id));
+            exit;
+        }
     }
 
-    $id = bugbusters_ensure_page($slug);
-    if ($id) {
-        wp_safe_redirect(get_permalink($id));
-        exit;
+    // Old page URLs from earlier versions (e.g. /justine/) -> current page.
+    foreach (bugbusters_legacy_pages() as $target => $legacy) {
+        if (!empty($legacy['slugs']) && in_array($slug, $legacy['slugs'], true)) {
+            $id = bugbusters_ensure_page($target);
+            if ($id) {
+                wp_safe_redirect(get_permalink($id), 301);
+                exit;
+            }
+        }
     }
 }
-add_action('template_redirect', 'bugbusters_pages_404_rescue');
+// Priority 1: run BEFORE WordPress' redirect_canonical / 404 guesser, which
+// otherwise redirects a missing /justin/ to /justin-cv/ (title similarity).
+add_action('template_redirect', 'bugbusters_pages_404_rescue', 1);
 
 /* =====================================================================
    CHATBOT
