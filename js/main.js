@@ -1851,8 +1851,12 @@
   var mMedia = modal.querySelector(".project-modal-media");
   var mCat = modal.querySelector("#project-modal-category");
   var mTitle = modal.querySelector("#project-modal-title");
+  var mSub = modal.querySelector("#project-modal-subtitle");
   var mDesc = modal.querySelector("#project-modal-desc");
+  var mFactsHead = modal.querySelector("#project-modal-facts-head");
   var mFacts = modal.querySelector("#project-modal-facts");
+  var mFeaturesHead = modal.querySelector("#project-modal-features-head");
+  var mFeatures = modal.querySelector("#project-modal-features");
   var mStack = modal.querySelector("#project-modal-stack");
   var mActs = modal.querySelector("#project-modal-actions");
 
@@ -1876,14 +1880,25 @@
 
     mCat.textContent = cat ? cat.textContent.trim() : "";
     mTitle.textContent = title ? title.textContent.trim() : "";
-    mDesc.textContent = desc ? desc.textContent.trim() : "";
+    var subtitle = (card.getAttribute("data-subtitle") || "").trim();
+    if (mSub) {
+      mSub.textContent = subtitle;
+      mSub.hidden = subtitle === "";
+    }
+
+    var fullDesc = (card.getAttribute("data-desc") || "").trim();
+    mDesc.textContent =
+      fullDesc || (desc ? desc.textContent.trim() : "");
 
     if (mFacts) {
       mFacts.innerHTML = "";
       [
+        { key: "role", label: "Role" },
+        { key: "type", label: "Type" },
+        { key: "institution", label: "Institution" },
+        { key: "platforms", label: "Platforms" },
         { key: "place", label: "Where" },
         { key: "year", label: "Completed" },
-        { key: "role", label: "Role" },
       ].forEach(function (fact) {
         var value = (card.getAttribute("data-" + fact.key) || "").trim();
         if (!value) return;
@@ -1898,10 +1913,39 @@
         mFacts.appendChild(row);
       });
       mFacts.hidden = mFacts.children.length === 0;
+      if (mFactsHead) mFactsHead.hidden = mFacts.hidden;
+    }
+
+    if (mFeatures) {
+      mFeatures.innerHTML = "";
+      (card.getAttribute("data-features") || "")
+        .split("|")
+        .forEach(function (text) {
+          text = text.trim();
+          if (!text) return;
+          var li = document.createElement("li");
+          li.textContent = text;
+          mFeatures.appendChild(li);
+        });
+      mFeatures.hidden = mFeatures.children.length === 0;
+      if (mFeaturesHead) mFeaturesHead.hidden = mFeatures.hidden;
     }
 
     mStack.innerHTML = "";
-    if (stack) {
+    var techList = (card.getAttribute("data-tech") || "")
+      .split(",")
+      .map(function (t) {
+        return t.trim();
+      })
+      .filter(Boolean);
+
+    if (techList.length) {
+      techList.forEach(function (name) {
+        var item = document.createElement("li");
+        item.textContent = name;
+        mStack.appendChild(item);
+      });
+    } else if (stack) {
       Array.prototype.forEach.call(stack.children, function (li) {
         var item = document.createElement("li");
         item.textContent = li.textContent.trim();

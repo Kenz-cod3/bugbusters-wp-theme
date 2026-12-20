@@ -21,7 +21,7 @@ $bb_member = array(
     'bio'            => 'Kenneth Carl Milarpis is the Programmer of BugBusters and an Information Technology student at Opol Community College. He builds responsive web and mobile interfaces, implements APIs and databases, and integrates sensors and microcontrollers for IoT projects. He also tests and deploys features to the live system.',
     'objective'      => 'To grow as a full-stack developer who builds reliable, user-friendly software and connected systems.',
     'areas'          => array('Web Development', 'Mobile Development', 'Backend & Database', 'IoT & Hardware', 'Tools & Workflow'),
-    'tags'           => array('HTML5', 'CSS3', 'JavaScript', 'PHP', 'Laravel', 'WordPress', 'Tailwind', 'Flutter', 'Java', 'React', 'Node.js', 'Python', 'MySQL', 'Arduino', 'Sensors', 'Embedded C', 'Git', 'GitHub', 'Claude Code', 'ChatGPT'),
+    'tags'           => array('HTML5', 'CSS3', 'JavaScript', 'PHP', 'Laravel', 'WordPress', 'Tailwind', 'Java', 'React', 'Node.js', 'Python', 'MySQL', 'Arduino', 'Sensors', 'Embedded C', 'Git', 'GitHub', 'Claude Code', 'ChatGPT'),
     'contributions'  => array(
         array(
             'title' => 'Frontend Development',

@@ -489,7 +489,7 @@ function bugbusters_chat_knowledge()
                 'role'   => 'Programmer',
                 'location' => 'Zone 5 Sampatulog, Alubijid, Misamis Oriental',
                 'about'  => 'Writes and tests the code that brings our designs and ideas to life.',
-                'skills' => 'HTML5, CSS3, JavaScript, PHP, Laravel, WordPress, Tailwind, Flutter, Java, React, Node.js, Python, MySQL, Arduino, Embedded C, Git',
+                'skills' => 'HTML5, CSS3, JavaScript, PHP, Laravel, WordPress, Tailwind, Java, React, Node.js, Python, MySQL, Arduino, Embedded C, Git',
             ),
             array(
                 'slug'   => 'angel',
@@ -1098,7 +1098,11 @@ function bugbusters_mail_failed($error)
 }
 add_action('wp_mail_failed', 'bugbusters_mail_failed');
 
-require_once get_theme_file_path('/billing-guard.php');
-require_once get_theme_file_path('/device-block.php');
-require_once get_theme_file_path('/visitor-log.php');
-require_once get_theme_file_path('/likes.php');
+foreach (array('billing-guard.php', 'device-block.php', 'visitor-log.php', 'likes.php') as $bb_file) {
+    $bb_path = get_theme_file_path('/' . $bb_file);
+    if (file_exists($bb_path)) {
+        require_once $bb_path;
+    } else {
+        error_log('[BugBusters] Missing theme file: ' . $bb_file);
+    }
+}

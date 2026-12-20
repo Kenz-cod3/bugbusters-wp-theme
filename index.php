@@ -395,7 +395,7 @@
             'Node.js'    => 'nodejs/nodejs-original.svg',
             'Python'     => 'python/python-original.svg',
             'Java'       => 'java/java-original.svg',
-            'Flutter'    => 'flutter/flutter-original.svg',
+
             'Arduino'    => 'arduino/arduino-original.svg',
             'Git'        => 'git/git-original.svg',
             'Figma'      => 'figma/figma-original.svg',
@@ -505,7 +505,7 @@
                 'title'   => 'Mobile Development',
                 'desc'    => 'Cross-platform apps with a focus on user experience.',
                 'icon'    => '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
-                'tags'    => array('Flutter', 'Java', 'React', 'TypeScript'),
+                'tags'    => array('Java', 'React', 'TypeScript'),
                 'members' => array(2),
             ),
             array(
@@ -766,9 +766,15 @@
 
                         <div class="projects-track" data-projects-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
                             <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Lyn Enia's Travelers Inn"
-                                data-place="Opol Community College — Capstone Project"
-                                data-year="2025"
-                                data-role="Full-stack Developer">
+                                data-subtitle="Full-Stack Web and Mobile Application"
+                                data-desc="A hotel booking and management system for handling reservations, guests, rooms, and hotel operations."
+                                data-role="Full-Stack Developer"
+                                data-type="Capstone Project"
+                                data-institution="Opol Community College"
+                                data-platforms="Web &amp; Mobile"
+                                data-year="2026"
+                                data-features="Room and booking management|Guest management|Restaurant POS|Housekeeping management|Dashboard and reports"
+                                data-tech="React,TypeScript,Laravel,PHP,MySQL,React Native,Expo">
                                 <div class="project-preview preview-one has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
@@ -811,9 +817,15 @@
                     </article>
 
                             <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="2 of 4: Travelers Inn Mobile App"
-                                data-place="Opol Community College — Capstone Project"
-                                data-year="2025"
-                                data-role="Mobile Developer">
+                                data-subtitle="Cross-Platform Mobile Application"
+                                data-desc="A mobile app connected to the Travelers Inn website. Guests use it to browse and book rooms and chat with the front desk, while housekeepers use it to monitor room status and know which rooms need cleaning."
+                                data-role="Mobile Developer"
+                                data-type="Capstone Project"
+                                data-institution="Opol Community College"
+                                data-platforms="iOS &amp; Android"
+                                data-year="2026"
+                                data-features="Room browsing and online booking|Guest login and accounts|Real-time chat with the front desk|Housekeeping room status monitoring|Stay details and receipts"
+                                data-tech="React Native,Expo,TypeScript,Laravel,PHP,MySQL">
                                 <div class="project-preview preview-two has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
@@ -850,9 +862,15 @@
                     </article>
 
                             <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="3 of 4: IoT Oil Filtration System"
-                                data-place="Opol Community College — Capstone Project"
-                                data-year="2025"
-                                data-role="IoT Developer">
+                                data-subtitle="IoT Hardware and Monitoring System"
+                                data-desc="An IoT-based oil filtration system that uses sensors and a microcontroller to monitor oil condition and automate the filtering process, helping extend oil life and reduce waste."
+                                data-role="IoT Developer"
+                                data-type="Capstone Project"
+                                data-institution="Opol Community College"
+                                data-platforms="IoT Device &amp; Web Dashboard"
+                                data-year="2026"
+                                data-features="Real-time oil condition monitoring|Sensor-based quality detection|Automated filtering process|Microcontroller control|Live monitoring dashboard"
+                                data-tech="Arduino,Sensors,Embedded C,IoT">
                                 <div class="project-preview preview-three has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
@@ -889,9 +907,15 @@
                     </article>
 
                             <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="4 of 4: BugBusters Team Portfolio"
-                                data-place="Opol Community College — Team Project"
+                                data-subtitle="Custom WordPress Team Website"
+                                data-desc="A custom WordPress theme built from scratch to showcase our team, skills, and projects. Features a responsive layout, dark mode, individual member portfolio pages, and a contact form, deployed live with automated updates from GitHub."
+                                data-role="Web Developer"
+                                data-type="Team Project"
+                                data-institution="Opol Community College"
+                                data-platforms="Web"
                                 data-year="2026"
-                                data-role="Web Developer">
+                                data-features="Responsive layout with dark mode|Individual member portfolio pages|Contact form with email notifications|Chatbot assistant for visitors|Visitor and likes counter"
+                                data-tech="WordPress,PHP,JavaScript,CSS3,MySQL,Git,GitHub">
                                 <div class="project-preview preview-four has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
@@ -987,7 +1011,11 @@
                 <span class="project-category" id="project-modal-category"></span>
                 <h3 id="project-modal-title"></h3>
                 <p id="project-modal-desc"></p>
+                <h4 class="project-modal-heading" id="project-modal-facts-head" hidden>Project Information</h4>
                 <dl class="project-facts" id="project-modal-facts" hidden></dl>
+                <h4 class="project-modal-heading" id="project-modal-features-head" hidden>Key Features</h4>
+                <ul class="project-features" id="project-modal-features" hidden></ul>
+                <h4 class="project-modal-heading">Technologies</h4>
                 <ul class="project-stack" id="project-modal-stack" aria-label="Technologies used"></ul>
                 <div class="project-actions" id="project-modal-actions"></div>
             </div>

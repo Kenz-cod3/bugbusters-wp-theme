@@ -2869,6 +2869,78 @@ html[data-theme="dark"] .preview-three {
   margin-top: 18px;
 }
 
+.project-modal-body > .project-modal-subtitle {
+  margin: -2px 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.project-modal-subtitle[hidden] {
+  display: none;
+}
+
+.project-modal-heading {
+  margin: 22px 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-modal-heading[hidden] {
+  display: none;
+}
+
+/* Project Information: 2-column grid so 4–6 items stay tidy */
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 0 0 2px;
+  border: 0;
+}
+
+.project-fact,
+.project-fact + .project-fact {
+  padding: 12px 0;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Key Features */
+.project-features {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-features[hidden] {
+  display: none;
+}
+
+.project-features li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.project-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 body:has(.project-modal[open]) {
   overflow: hidden;
 }
