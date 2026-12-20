@@ -528,98 +528,107 @@ $bb_socials = array(
                             </section>
                         <?php endif; ?>
 
-                        <section class="mp-card mp-projects-card" aria-labelledby="mp-proj-title">
-                            <?php
-                            $projects       = $bb_member['projects'];
-                            $project_count  = count($projects);
-                            ?>
-                            <div class="mp-projects-head">
-                                <h2 id="mp-proj-title">Projects</h2>
-
-                                <?php if ($project_count > 1) : ?>
-                                    <div class="mp-proj-controls">
-                                        <button type="button" class="mp-proj-arrow" data-proj-prev aria-label="Previous project">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M15 18l-6-6 6-6" />
-                                            </svg>
-                                        </button>
-                                        <span class="mp-proj-status" aria-live="polite">
-                                            <span data-proj-current>1</span><span class="mp-proj-slash" aria-hidden="true">/</span><span><?php echo esc_html($project_count); ?></span>
-                                        </span>
-                                        <button type="button" class="mp-proj-arrow" data-proj-next aria-label="Next project">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M9 18l6-6-6-6" />
-                                            </svg>
-                                        </button>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-
-                            <div class="mp-projects-track" data-projects-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="Team projects">
-                                <?php foreach ($projects as $i => $proj) :
-                                    $image_rel = !empty($proj['image']) ? '/images/' . $proj['image'] : '';
-                                    $image_url = '';
-
-                                    if ($image_rel && file_exists(get_theme_file_path($image_rel))) {
-                                        $image_url = add_query_arg(
-                                            'ver',
-                                            filemtime(get_theme_file_path($image_rel)),
-                                            get_theme_file_uri($image_rel)
-                                        );
-                                    }
-                                ?>
-                                    <article class="mp-project-slide" data-proj-slide role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(($i + 1) . ' of ' . $project_count . ': ' . $proj['title']); ?>">
-                                        <?php if ($image_url !== '') : ?>
-                                            <div class="mp-project-media">
-                                                <img
-                                                    src="<?php echo esc_url($image_url); ?>"
-                                                    alt="<?php echo esc_attr($proj['title'] . ' project preview'); ?>"
-                                                    loading="<?php echo $i === 0 ? 'eager' : 'lazy'; ?>"
-                                                    draggable="false">
-                                                <span class="mp-project-num" aria-hidden="true"><?php echo esc_html(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)); ?></span>
-                                            </div>
-                                        <?php endif; ?>
-
-                                        <div class="mp-project-body">
-                                            <h3><?php echo esc_html($proj['title']); ?></h3>
-                                            <?php if (!empty($proj['desc'])) : ?>
-                                                <p><?php echo esc_html($proj['desc']); ?></p>
-                                            <?php endif; ?>
-
-                                            <div class="mp-project-foot">
-                                                <?php if (!empty($proj['tags'])) : ?>
-                                                    <ul class="skill-tags">
-                                                        <?php foreach ($proj['tags'] as $t) : ?>
-                                                            <li><?php echo esc_html($t); ?></li>
-                                                        <?php endforeach; ?>
-                                                    </ul>
-                                                <?php endif; ?>
-
-                                                <?php if (!empty($proj['url'])) : ?>
-                                                    <a class="mp-project-link" href="<?php echo esc_url($proj['url']); ?>" target="_blank" rel="noopener noreferrer">View project &rarr;</a>
-                                                <?php endif; ?>
-                                            </div>
-                                        </div>
-                                    </article>
-                                <?php endforeach; ?>
-                            </div>
-
-                            <?php if ($project_count > 1) : ?>
-                                <div class="mp-project-dots" data-proj-dots>
-                                    <?php foreach ($projects as $i => $proj) : ?>
-                                        <button
-                                            type="button"
-                                            class="mp-project-dot<?php echo $i === 0 ? ' is-active' : ''; ?>"
-                                            data-proj-dot="<?php echo esc_attr($i); ?>"
-                                            aria-label="Show project <?php echo esc_attr($i + 1); ?>: <?php echo esc_attr($proj['title']); ?>"
-                                            <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>></button>
-                                    <?php endforeach; ?>
-                                </div>
-                            <?php endif; ?>
-                        </section>
-
                     </div>
 
+                </div>
+
+                <!-- ============ CENTERED PROJECTS ============ -->
+                <?php
+                $projects       = $bb_member['projects'];
+                $project_count  = count($projects);
+                ?>
+                <div class="mp-projects-wrap<?php echo $project_count > 1 ? ' has-arrows' : ''; ?>" data-projects-carousel>
+                    <?php if ($project_count > 1) : ?>
+                        <button type="button" class="mp-proj-arrow mp-proj-arrow-prev" data-proj-prev aria-label="Previous project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                    <?php endif; ?>
+
+                    <section class="mp-projects-section" aria-labelledby="mp-proj-title">
+                        <div class="mp-projects-head">
+                            <h2 id="mp-proj-title">Projects</h2>
+
+                            <?php if ($project_count > 1) : ?>
+                                <span class="mp-proj-status" aria-live="polite">
+                                    <span data-proj-current>1</span><span class="mp-proj-slash" aria-hidden="true">/</span><span><?php echo esc_html($project_count); ?></span>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="mp-projects-stage">
+                            <div class="mp-projects-track" data-projects-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="Team projects">
+                            <?php foreach ($projects as $i => $proj) :
+                                $image_rel = !empty($proj['image']) ? '/images/' . $proj['image'] : '';
+                                $image_url = '';
+
+                                if ($image_rel && file_exists(get_theme_file_path($image_rel))) {
+                                    $image_url = add_query_arg(
+                                        'ver',
+                                        filemtime(get_theme_file_path($image_rel)),
+                                        get_theme_file_uri($image_rel)
+                                    );
+                                }
+                            ?>
+                                <article class="mp-project-slide" data-proj-slide role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(($i + 1) . ' of ' . $project_count . ': ' . $proj['title']); ?>">
+                                    <?php if ($image_url !== '') : ?>
+                                        <div class="mp-project-media">
+                                            <img
+                                                src="<?php echo esc_url($image_url); ?>"
+                                                alt="<?php echo esc_attr($proj['title'] . ' project preview'); ?>"
+                                                loading="<?php echo $i === 0 ? 'eager' : 'lazy'; ?>"
+                                                draggable="false">
+                                            <span class="mp-project-num" aria-hidden="true"><?php echo esc_html(str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)); ?></span>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <div class="mp-project-body">
+                                        <h3><?php echo esc_html($proj['title']); ?></h3>
+                                        <?php if (!empty($proj['desc'])) : ?>
+                                            <p><?php echo esc_html($proj['desc']); ?></p>
+                                        <?php endif; ?>
+
+                                        <div class="mp-project-foot">
+                                            <?php if (!empty($proj['tags'])) : ?>
+                                                <ul class="skill-tags">
+                                                    <?php foreach ($proj['tags'] as $t) : ?>
+                                                        <li><?php echo esc_html($t); ?></li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            <?php endif; ?>
+
+                                            <?php if (!empty($proj['url'])) : ?>
+                                                <a class="mp-project-link" href="<?php echo esc_url($proj['url']); ?>" target="_blank" rel="noopener noreferrer">View project &rarr;</a>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                        </div>
+
+                        <?php if ($project_count > 1) : ?>
+                            <div class="mp-project-dots" data-proj-dots>
+                                <?php foreach ($projects as $i => $proj) : ?>
+                                    <button
+                                        type="button"
+                                        class="mp-project-dot<?php echo $i === 0 ? ' is-active' : ''; ?>"
+                                        data-proj-dot="<?php echo esc_attr($i); ?>"
+                                        aria-label="Show project <?php echo esc_attr($i + 1); ?>: <?php echo esc_attr($proj['title']); ?>"
+                                        <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>></button>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </section>
+
+                    <?php if ($project_count > 1) : ?>
+                        <button type="button" class="mp-proj-arrow mp-proj-arrow-next" data-proj-next aria-label="Next project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    <?php endif; ?>
                 </div>
 
             </div>

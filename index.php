@@ -740,23 +740,36 @@
         <section class="projects section-padding" id="projects">
             <div class="container">
 
-                <div class="section-heading">
-                    <h2>Featured projects.</h2>
-                    <p>Academic projects, experiments, and digital creations.</p>
-                </div>
+                <div class="projects-carousel" data-projects-carousel>
+                    <div class="projects-top">
+                        <div class="section-heading">
+                            <h2>Featured projects.</h2>
+                            <p>Academic projects, experiments, and digital creations.</p>
+                        </div>
 
-                <!-- Project details shown in the "Details" modal.
-                     Example values only — edit per project:
-                     data-place = where it was made/done
-                     data-year  = when it was completed
-                     data-role  = your role in the project -->
-                <div class="project-grid">
+                        <span class="projects-count" aria-live="polite">
+                            <span data-proj-current>1</span><span class="projects-count-slash" aria-hidden="true">/</span><span>4</span>
+                        </span>
+                    </div>
 
-                    <article class="project-card"
-                        data-place="Opol Community College — Capstone Project"
-                        data-year="2025"
-                        data-role="Full-stack Developer">
-                        <div class="project-preview preview-one has-image">
+                    <!-- Project details shown in the "Details" modal.
+                         Example values only — edit per project:
+                         data-place = where it was made/done
+                         data-year  = when it was completed
+                         data-role  = your role in the project -->
+                    <div class="projects-stage">
+                        <button type="button" class="projects-arrow projects-arrow-prev" data-proj-prev aria-label="Previous project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div class="projects-track" data-projects-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+                            <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="1 of 4: Lyn Enia's Travelers Inn"
+                                data-place="Opol Community College — Capstone Project"
+                                data-year="2025"
+                                data-role="Full-stack Developer">
+                                <div class="project-preview preview-one has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
@@ -770,6 +783,9 @@
                             <span class="project-category">Web development</span>
                             <h3>Lyn Enia's Travelers Inn</h3>
                             <p>A hotel booking system for managing rooms, reservations, guests, and staff, with a live website guests can use to book online.</p>
+                        </div>
+
+                        <div class="project-footer">
                             <ul class="project-stack" aria-label="Technologies used">
                                 <li>React</li>
                                 <li>TypeScript</li>
@@ -794,11 +810,11 @@
                         </div>
                     </article>
 
-                    <article class="project-card"
-                        data-place="Opol Community College — Capstone Project"
-                        data-year="2025"
-                        data-role="Mobile Developer">
-                        <div class="project-preview preview-two has-image">
+                            <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="2 of 4: Travelers Inn Mobile App"
+                                data-place="Opol Community College — Capstone Project"
+                                data-year="2025"
+                                data-role="Mobile Developer">
+                                <div class="project-preview preview-two has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
@@ -812,6 +828,9 @@
                             <span class="project-category">Mobile development</span>
                             <h3>Travelers Inn Mobile App</h3>
                             <p>A mobile app connected to the Travelers Inn website. Guests use it to book rooms, while housekeepers use it to monitor room status and know which rooms need cleaning.</p>
+                        </div>
+
+                        <div class="project-footer">
                             <ul class="project-stack" aria-label="Technologies used">
                                 <li>React Native</li>
                                 <li>TypeScript</li>
@@ -830,11 +849,11 @@
                         </div>
                     </article>
 
-                    <article class="project-card"
-                        data-place="Opol Community College — Capstone Project"
-                        data-year="2025"
-                        data-role="IoT Developer">
-                        <div class="project-preview preview-three has-image">
+                            <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="3 of 4: IoT Oil Filtration System"
+                                data-place="Opol Community College — Capstone Project"
+                                data-year="2025"
+                                data-role="IoT Developer">
+                                <div class="project-preview preview-three has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
@@ -848,6 +867,9 @@
                             <span class="project-category">IoT development</span>
                             <h3>IoT Oil Filtration System</h3>
                             <p>An IoT-based oil filtration system that uses sensors and a microcontroller to monitor oil condition and automate the filtering process, helping extend oil life and reduce waste.</p>
+                        </div>
+
+                        <div class="project-footer">
                             <ul class="project-stack" aria-label="Technologies used">
                                 <li>Arduino</li>
                                 <li>Sensors</li>
@@ -866,11 +888,11 @@
                         </div>
                     </article>
 
-                    <article class="project-card"
-                        data-place="Opol Community College — Team Project"
-                        data-year="2026"
-                        data-role="Web Developer">
-                        <div class="project-preview preview-four has-image">
+                            <article class="project-card" data-proj-slide role="group" aria-roledescription="slide" aria-label="4 of 4: BugBusters Team Portfolio"
+                                data-place="Opol Community College — Team Project"
+                                data-year="2026"
+                                data-role="Web Developer">
+                                <div class="project-preview preview-four has-image">
                             <img
                                 src="<?php echo esc_url(add_query_arg(
                                             'ver',
@@ -884,6 +906,9 @@
                             <span class="project-category">Web development</span>
                             <h3>BugBusters Team Portfolio</h3>
                             <p>A custom WordPress theme built from scratch to showcase our team, skills, and projects. Features a responsive layout, dark mode, individual member portfolio pages, and a contact form, deployed live with automated updates from GitHub.</p>
+                        </div>
+
+                        <div class="project-footer">
                             <ul class="project-stack" aria-label="Technologies used">
                                 <li>WordPress</li>
                                 <li>PHP</li>
@@ -906,8 +931,22 @@
                                 </a>
                             </div>
                         </div>
-                    </article>
+                            </article>
+                        </div>
 
+                        <button type="button" class="projects-arrow projects-arrow-next" data-proj-next aria-label="Next project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="projects-dots" data-proj-dots>
+                        <button type="button" class="projects-dot is-active" data-proj-dot="0" aria-label="Show project 1: Lyn Enia's Travelers Inn" aria-current="true"></button>
+                        <button type="button" class="projects-dot" data-proj-dot="1" aria-label="Show project 2: Travelers Inn Mobile App"></button>
+                        <button type="button" class="projects-dot" data-proj-dot="2" aria-label="Show project 3: IoT Oil Filtration System"></button>
+                        <button type="button" class="projects-dot" data-proj-dot="3" aria-label="Show project 4: BugBusters Team Portfolio"></button>
+                    </div>
                 </div>
 
             </div>
