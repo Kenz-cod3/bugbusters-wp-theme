@@ -20,7 +20,7 @@ $bb_member = array(
     'desc'      => 'Studies requirements and data to make sure every solution solves the right problem.',
     'bio'       => 'John Micheal Jaranilla is the Analyst of BugBusters and an Information Technology student at Opol Community College. He gathers and organizes requirements, maps workflows and data flow, and validates outputs to make sure every solution addresses the real problem. He also researches tools and recommends the best approach for each project.',
     'objective' => 'To grow as a systems analyst who turns business needs into clear, well-tested, and practical IT solutions.',
-    'areas'     => array('Backend & Database', 'UI/UX Design'),
+    'areas'     => array('Backend & Database', 'UI/UX Design', 'IoT & Hardware', 'Tools & Workflow'),
     'tags'      => array('PHP', 'Node.js', 'Python', 'MySQL', 'draw.io', 'Figma', 'Wireframing', 'Prototyping'),
     'contributions' => array(
         array(

@@ -18,7 +18,7 @@ $bb_member = array(
     'desc'      => 'Plans the schedule, guides the team, and keeps every project on track.',
     'bio'       => 'Angel Grace Salingay is the Project Manager of BugBusters and an Information Technology student at Opol Community College. She plans project schedules, assigns tasks, and coordinates the team to keep every milestone on track. She makes sure outputs meet the requirements and are delivered on time.',
     'objective' => 'To continuously learn, enhance my technical skills, and apply my knowledge to real-world challenges.',
-    'areas'     => array('Tools & Workflow', 'Project Management'),
+    'areas'     => array('UI/UX Design', 'IoT & Hardware', 'Tools & Workflow', 'Project Management'),
     'tags'      => array('Git', 'GitHub', 'Claude Code', 'ChatGPT', 'Planning', 'draw.io', 'Google Keep', 'Word', 'PowerPoint', 'Google Meet'),
     'contributions' => array(
         array(

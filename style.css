@@ -2401,6 +2401,11 @@ html[data-theme="dark"] .projects {
       "footer";
   }
 
+  .projects-track .project-preview,
+  .projects-track .project-preview.has-image {
+    align-self: start;
+  }
+
   .projects-track .project-info {
     align-self: stretch;
     padding: 24px 26px 20px;
@@ -2661,6 +2666,11 @@ html[data-theme="dark"] .preview-three {
 }
 
 @media (max-width: 600px) {
+  .projects-track .project-footer .project-actions {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
   .project-actions .project-btn {
     flex: 1 1 100%;
   }
@@ -3259,7 +3269,7 @@ html[data-theme="dark"] .tech-item img {
   --stage-h: calc(var(--stage-w) * 173 / 520);
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 10000;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3353,7 +3363,7 @@ html[data-theme="dark"] .preloader {
 
 .preloader-fly {
   position: fixed;
-  z-index: 1001;
+  z-index: 10001;
   display: block;
   max-width: none;
   pointer-events: none;

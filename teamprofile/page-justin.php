@@ -18,7 +18,7 @@ $bb_member = array(
     'desc'      => 'Turns complex ideas into clear documentation, reports, and user guides for the team.',
     'bio'       => 'Justin Harvey Jaraula is the Technical Writer of BugBusters and an Information Technology student at Opol Community College. He turns complex systems into clear documentation, user guides, reports, and research papers. He also creates flowcharts, diagrams, and visuals that help explain how each project works.',
     'objective' => 'To become a technical writer who makes complex technology clear, accurate, and easy to use.',
-    'areas'     => array('Technical Writing'),
+    'areas'     => array('IoT & Hardware', 'Technical Writing'),
     'tags'      => array('PowerPoint', 'Grammarly', 'Zotero', 'Word', 'Canva', 'ChatGPT'),
     'contributions' => array(
         array(
