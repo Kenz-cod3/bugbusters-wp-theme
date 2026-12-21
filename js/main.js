@@ -589,7 +589,9 @@
 
     function show() {
       var opt = select.options[select.selectedIndex];
-      out.textContent = opt ? opt.getAttribute("data-email") || "" : "";
+      out.textContent = opt
+        ? opt.getAttribute("data-hint") || opt.getAttribute("data-email") || ""
+        : "";
     }
 
     select.addEventListener("change", show);
@@ -649,7 +651,7 @@
       var a = document.createElement("strong");
       a.textContent = opt.textContent;
       var b = document.createElement("small");
-      b.textContent = opt.getAttribute("data-email") || "";
+      b.textContent = opt.getAttribute("data-subtext") || opt.getAttribute("data-email") || "";
       t.appendChild(a);
       t.appendChild(b);
       return t;

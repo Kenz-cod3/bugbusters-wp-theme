@@ -13,21 +13,35 @@
 
 /* ---------- Edit your contact details here ---------- */
 $bb_contact = array(
-    'email'    => 'sipralim105@gmail.com',
     'location' => 'Alubijid, Misamis Oriental, Philippines',
     'response' => 'We usually reply within 1–2 days.',
 );
 
+/* ---------- Team email addresses ---------- */
+$bb_member_emails = array(
+    'justin'  => 'occ.jaraula.justin@gmail.com',
+    'john'    => 'occ.jaranilla.johnmichael23@gmail.com',
+    'kenneth' => 'occ.milarpis.kennethcarl@gmail.com',
+    'angel'   => 'occ.salingay.angelgrace@gmail.com',
+);
+
 /* ---------- Who can receive a message (shown in the "Send to" dropdown) ----------
- * key => label shown to the visitor + the email that really receives it.
+ * key => label shown to the visitor + the email(s) that really receive it.
+ * "General Inquiry" sends a copy to every team member's email.
  * Change the emails below. Add or remove lines as you like.
  */
 $bb_recipients = array(
-    'general' => array('label' => 'General Inquiry - BugBusters',  'email' => $bb_contact['email']),
-    'justin' => array('label' => 'Justin Harvey Jaraula',        'email' => 'occ.jaraula.justin@gmail.com'),
-    'john'    => array('label' => 'John Micheal Jaranilla',        'email' => 'occ.jaranilla.johnmicheal23@gmail.com'),
-    'kenneth' => array('label' => 'Kenneth Carl Milarpis',         'email' => 'occ.milarpis.kennethcarl@gmail.com'),
-    'angel'   => array('label' => 'Angel Grace Salingay',           'email' => 'occ.salingay.angelgrace@gmail.com'),
+    'general' => array(
+        'label'  => 'General Inquiry - BugBusters',
+        'email'  => implode(', ', $bb_member_emails),
+        'short'  => 'All team members (' . count($bb_member_emails) . ' emails)',
+        'hint'   => 'everyone',
+        'emails' => array_values($bb_member_emails),
+    ),
+    'justin'  => array('label' => 'Justin Harvey Jaraula',   'email' => $bb_member_emails['justin'],  'emails' => array($bb_member_emails['justin'])),
+    'john'    => array('label' => 'John Micheal Jaranilla',  'email' => $bb_member_emails['john'],    'emails' => array($bb_member_emails['john'])),
+    'kenneth' => array('label' => 'Kenneth Carl Milarpis',   'email' => $bb_member_emails['kenneth'], 'emails' => array($bb_member_emails['kenneth'])),
+    'angel'   => array('label' => 'Angel Grace Salingay',    'email' => $bb_member_emails['angel'],   'emails' => array($bb_member_emails['angel'])),
 );
 
 /* ---------- Team shown in "Meet the team" (name, photo, page) ---------- */
@@ -85,8 +99,9 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['bb_contact_submit']))
         if (strlen($bb_old['message']) < 10)        $bb_errors[] = 'Your message is too short (at least 10 characters).';
 
         if (empty($bb_errors)) {
-            $subject   = $bb_old['subject'] !== '' ? $bb_old['subject'] : 'New message from the website';
-            $bb_target = $bb_recipients[$bb_old['to']];
+            $subject    = $bb_old['subject'] !== '' ? $bb_old['subject'] : 'New message from the website';
+            $bb_target  = $bb_recipients[$bb_old['to']];
+            $bb_emails  = !empty($bb_target['emails']) ? $bb_target['emails'] : array($bb_target['email']);
 
             $body = bugbusters_render_email(array(
                 'recipient' => esc_html($bb_target['label']),
@@ -104,7 +119,14 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['bb_contact_submit']))
                 'Reply-To: ' . $bb_old['name'] . ' <' . $bb_old['email'] . '>',
             );
 
-            if (wp_mail($bb_target['email'], '[BugBusters - ' . $bb_target['label'] . '] ' . $subject, $body, $headers)) {
+            $bb_sent_ok = 0;
+            foreach ($bb_emails as $bb_to_email) {
+                if (wp_mail($bb_to_email, '[BugBusters - ' . $bb_target['label'] . '] ' . $subject, $body, $headers)) {
+                    $bb_sent_ok++;
+                }
+            }
+
+            if ($bb_sent_ok > 0) {
                 wp_safe_redirect(add_query_arg('sent', '1', $bb_page) . '#contact-form');
                 exit;
             }
@@ -325,7 +347,7 @@ $bb_socials = array(
                             </span>
                             <div>
                                 <h3>Email us</h3>
-                                <a href="mailto:<?php echo esc_attr($bb_contact['email']); ?>"><?php echo esc_html($bb_contact['email']); ?></a>
+                                <a href="mailto:<?php echo esc_attr(implode(',', $bb_member_emails)); ?>">Message the team</a>
                             </div>
                         </div>
 
@@ -426,12 +448,12 @@ $bb_socials = array(
                                 <label for="bb_to">Send to</label>
                                 <select id="bb_to" name="bb_to">
                                     <?php foreach ($bb_recipients as $key => $rcpt) : ?>
-                                        <option value="<?php echo esc_attr($key); ?>" data-email="<?php echo esc_attr($rcpt['email']); ?>" data-img="<?php echo isset($bb_opt_img[$key]) ? esc_url($bb_opt_img[$key]) : ''; ?>" data-initials="<?php echo isset($bb_opt_init[$key]) ? esc_attr($bb_opt_init[$key]) : ''; ?>" <?php selected($bb_old['to'], $key); ?>><?php echo esc_html($rcpt['label']); ?></option>
+                                        <option value="<?php echo esc_attr($key); ?>" data-email="<?php echo esc_attr($rcpt['email']); ?>" data-subtext="<?php echo esc_attr(isset($rcpt['short']) ? $rcpt['short'] : $rcpt['email']); ?>" data-hint="<?php echo esc_attr(isset($rcpt['hint']) ? $rcpt['hint'] : $rcpt['email']); ?>" data-img="<?php echo isset($bb_opt_img[$key]) ? esc_url($bb_opt_img[$key]) : ''; ?>" data-initials="<?php echo isset($bb_opt_init[$key]) ? esc_attr($bb_opt_init[$key]) : ''; ?>" <?php selected($bb_old['to'], $key); ?>><?php echo esc_html($rcpt['label']); ?></option>
                                     <?php endforeach; ?>
                                 </select>
                                 <p class="cp-hint" id="bb_to_hint" aria-live="polite">
                                     Your message will be sent to
-                                    <strong id="bb_to_email"><?php echo esc_html($bb_recipients[$bb_old['to']]['email']); ?></strong>
+                                    <strong id="bb_to_email"><?php echo esc_html(isset($bb_recipients[$bb_old['to']]['hint']) ? $bb_recipients[$bb_old['to']]['hint'] : $bb_recipients[$bb_old['to']]['email']); ?></strong>
                                 </p>
                             </div>
 

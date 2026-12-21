@@ -36,7 +36,7 @@ if (!defined('BB_BILLING_GUARD')) {
 $GLOBALS['bb_guard'] = array(
     'title'              => 'Screenshots are not allowed',
     'message'            => 'This website is a preview and the payment is still pending. Please settle the billing to get the final version.',
-    'contact'            => 'sipralim105@gmail.com',   // <- change to your real email
+    'contact'            => 'occ.jaraula.justin@gmail.com, occ.jaranilla.johnmichael23@gmail.com, occ.milarpis.kennethcarl@gmail.com, occ.salingay.angelgrace@gmail.com',   // <- change to your real email
     'button'             => 'I understand',
     'watermark_text'     => 'PREVIEW - PAYMENT PENDING',
     'watermark_opacity'  => 0.30,   // 0.1 (faint) to 0.6 (very strong)
