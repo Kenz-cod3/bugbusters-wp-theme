@@ -911,7 +911,7 @@
                                 data-desc="A custom WordPress theme built from scratch to showcase our team, skills, and projects. Features a responsive layout, dark mode, individual member portfolio pages, and a contact form, deployed live with automated updates from GitHub."
                                 data-role="Web Developer"
                                 data-type="Team Project"
-                                data-institution="Opol Community Collegee"
+                                data-institution="Opol Community College"
                                 data-platforms="Web"
                                 data-year="2026"
                                 data-features="Responsive layout with dark mode|Individual member portfolio pages|Contact form with email notifications|Chatbot assistant for visitors|Visitor and likes counter"
